@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Moon — la Lune et ses phases en anglais (CM2)</title>
+<meta name="description" content="Science in English : la Lune, satellite naturel de la Terre, sa rotation et sa révolution, pourquoi sa forme change, et les 8 phases de la Lune. Leçon avec prononciation, quiz, reconnaître les phases, les remettre dans l'ordre, dictée et textes à corriger.">
+<meta name="themes" content="anglais, sciences, moon, lune, phases de la Lune, CM2">
+<style>
+  :root{
+    --bg:#f1f2f8; --card:#ffffff; --ink:#1c2033; --muted:#5d6377;
+    --primary:#2c3e7a; --primary-soft:#e4e8f6; --accent:#c98a12; --accent-soft:#fbf1dc;
+    --ok:#2e9e5b; --ok-soft:#e3f6ea; --ko:#d14343; --ko-soft:#fbe5e5; --line:#dde0ec;
+    --sky:#141a2e; --lit:#f4efdc; --dark:#343a52;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+  header{background:linear-gradient(135deg,#141a2e,#2c3e7a);color:#fff;padding:18px 16px 0}
+  .wrap{max-width:900px;margin:0 auto}
+  header a.back{color:#d3d9f0;text-decoration:none;font-size:15px}
+  h1{margin:6px 0 4px;font-size:26px}
+  .sub{margin:0 0 14px;color:#d3d9f0;font-size:16px}
+  .badge{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:600;margin-left:6px;vertical-align:middle}
+  nav{display:flex;gap:5px;flex-wrap:wrap}
+  nav button{border:0;background:rgba(255,255,255,.15);color:#fff;padding:9px 12px;border-radius:10px 10px 0 0;font-size:15px;cursor:pointer;font-weight:600}
+  nav button.on{background:var(--bg);color:var(--primary)}
+  main{padding:18px 16px 70px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  h2{margin:0 0 10px;font-size:21px;color:var(--primary)}
+  h3{margin:16px 0 6px;font-size:18px;color:var(--primary)}
+  .hint{color:var(--muted);font-size:16px}
+  .fr{color:var(--muted);font-size:.85em;font-style:italic}
+  .say{border:0;background:var(--primary-soft);color:var(--primary);border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:15px;vertical-align:middle;flex:none}
+  .say:hover{background:var(--primary);color:#fff}
+  .tip{background:#fff8d8;border-left:5px solid #f0c400;padding:10px 14px;border-radius:8px;margin-top:12px}
+  .key{background:var(--primary-soft);border-left:5px solid var(--primary);padding:10px 14px;border-radius:8px;margin-top:12px}
+  .rules li{margin-bottom:6px}
+  .lt{font-size:19px;line-height:1.7}
+  .lt b{color:var(--primary)}
+  .moves{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+  .moves div{border:2px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:16px}
+  .moves svg{width:120px;height:120px;display:block;margin:0 auto 4px}
+  /* phases */
+  .phases{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .ph{background:var(--sky);color:#fff;border-radius:12px;padding:8px 6px;text-align:center;font-size:15px;line-height:1.25}
+  .ph svg{width:74px;height:74px;display:block;margin:2px auto 6px}
+  .ph .n{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;width:22px;height:22px;line-height:22px;font-size:13px;font-weight:700;margin-bottom:2px}
+  .ph b{display:block;font-size:15px}
+  .ph .fr{color:#b9c0db}
+  .ph .say{width:26px;height:26px;font-size:13px;margin-top:4px}
+  .vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+  .vocab div{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:16px}
+  /* quiz */
+  .q-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:15px;margin-bottom:6px;gap:8px;flex-wrap:wrap}
+  .bar2{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:16px}
+  .bar2>i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+  .prompt{font-size:21px;margin:4px 0 16px;display:flex;gap:10px;align-items:flex-start}
+  .moonbig{background:var(--sky);border-radius:16px;width:170px;height:170px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center}
+  .moonbig svg{width:140px;height:140px}
+  .opts{display:flex;gap:10px;flex-wrap:wrap}
+  .opts button{flex:1 1 200px;font-size:18px;padding:12px;border:2px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;font-weight:600;color:var(--ink);text-align:left}
+  .opts.pics button{flex:1 1 120px;text-align:center;background:var(--sky);padding:10px}
+  .opts.pics svg{width:84px;height:84px}
+  .opts button:hover:not(:disabled){border-color:var(--primary)}
+  .opts button.good{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+  .opts button.bad{background:var(--ko-soft);border-color:var(--ko);color:var(--ko)}
+  .opts.pics button.good{background:var(--sky);outline:5px solid var(--ok)}
+  .opts.pics button.bad{background:var(--sky);outline:5px solid var(--ko)}
+  .answer{display:flex;gap:10px;flex-wrap:wrap}
+  .answer input{flex:0 1 300px;font-size:24px;padding:8px 12px;border:3px solid var(--line);border-radius:12px;font-weight:700}
+  input:focus{outline:none;border-color:var(--primary)}
+  input.good{border-color:var(--ok)!important;background:var(--ok-soft)} input.bad{border-color:var(--ko)!important;background:var(--ko-soft)}
+  .fb{margin-top:14px;padding:12px 14px;border-radius:10px;display:none}
+  .fb.ok{display:block;background:var(--ok-soft)} .fb.ko{display:block;background:var(--ko-soft)}
+  .btn{border:0;background:var(--primary);color:#fff;font-size:17px;font-weight:600;padding:11px 18px;border-radius:10px;cursor:pointer}
+  .btn.alt{background:#fff;color:var(--primary);border:2px solid var(--primary)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+  .score{font-size:44px;font-weight:800;color:var(--primary);margin:6px 0}
+  .review li{margin-bottom:6px}
+  s{color:var(--ko)}
+  .big-e{font-size:56px;text-align:center;margin:4px 0}
+  /* ordre */
+  .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+  .slot{border:2px dashed var(--line);border-radius:12px;min-height:118px;padding:6px;font-size:14px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--muted);font-weight:700}
+  .slot.filled{border-style:solid;border-color:var(--sky);background:var(--sky);color:#fff;font-weight:600}
+  .slot svg{width:62px;height:62px}
+  .pool{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .pool button{font-size:15px;padding:8px;border:2px solid var(--line);background:var(--sky);color:#fff;border-radius:12px;cursor:pointer;font-weight:600;width:104px}
+  .pool svg{width:62px;height:62px;display:block;margin:0 auto 2px}
+  .pool button.shake{animation:shake .3s;border-color:var(--ko);outline:4px solid var(--ko)}
+  /* texte */
+  .text{font-size:20px;line-height:2.1}
+  .text span.w{cursor:pointer;border-radius:5px;padding:1px 1px}
+  .text span.w:hover{background:#eceff8}
+  .text span.found{background:var(--ok-soft);color:var(--ok);font-weight:700}
+  .text span.miss{background:var(--ko-soft);animation:shake .3s}
+  .text span.shown{background:var(--accent-soft);font-weight:700}
+  .text span.shown s{margin-right:4px}
+  .counter{display:flex;gap:16px;flex-wrap:wrap;font-weight:600;margin-bottom:10px}
+  .counter .g{color:var(--ok)} .counter .b{color:var(--ko)}
+  .tabs2{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .tabs2 button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:15px;font-weight:600;cursor:pointer;color:var(--ink)}
+  .tabs2 button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+  .hide{display:none}
+  @media (max-width:640px){
+    body{font-size:17px}.prompt{font-size:19px}
+    .phases,.slots{grid-template-columns:repeat(2,1fr)}
+    .moves{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="back" href="index.html">← Level Up</a>
+    <h1>The Moon 🌙 <span class="badge">CM2 · English</span></h1>
+    <p class="sub">Science in English : la Lune et ses phases</p>
+    <nav id="tabs">
+      <button data-tab="lesson" class="on">📘 Lesson</button>
+      <button data-tab="quiz">✏️ Quiz</button>
+      <button data-tab="name">🌗 Name the phase</button>
+      <button data-tab="order">🔄 In order</button>
+      <button data-tab="spell">🎧 Spelling</button>
+      <button data-tab="text">🔍 Fix the text</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ================= LESSON ================= -->
+  <section id="lesson">
+    <div class="card">
+      <h2>How does it work? <span class="fr">(comment ça marche ?)</span></h2>
+      <ol class="rules">
+        <li><b>Read the lesson</b> : clique sur 🔊 pour entendre les phrases en anglais.</li>
+        <li><b>✏️ Quiz</b> : 15 questions sur toute la leçon.</li>
+        <li><b>🌗 Name the phase</b> : regarde la Lune et trouve le nom de la phase (ou l'inverse).</li>
+        <li><b>🔄 In order</b> : remets les 8 phases dans l'ordre, à partir de la nouvelle lune.</li>
+        <li><b>🎧 Spelling</b> : écoute le mot et écris-le en anglais.</li>
+        <li><b>🔍 Fix the text</b> : trouve les fautes dans les textes.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>1. What is the Moon? <span class="fr">(qu'est-ce que la Lune ?)</span></h2>
+      <p class="lt">The <b>Moon</b> is a <b>natural satellite</b> of the Earth. This means that it <b>orbits</b> the Earth.
+        ${say1}</p>
+      <p class="lt">It is composed of <b>rock</b> and it is much <b>smaller</b> than the Earth. ${say2}</p>
+      <p class="fr">La Lune est un satellite naturel de la Terre : elle tourne autour de la Terre. Elle est faite de roche et elle est beaucoup plus petite que la Terre.</p>
+    </div>
+
+    <div class="card">
+      <h2>2. What are the movements of the Moon? <span class="fr">(les mouvements de la Lune)</span></h2>
+      <div class="moves">
+        <div><svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="34" fill="#f4efdc" stroke="#9aa0b8" stroke-width="2"/>
+            <circle cx="48" cy="50" r="6" fill="#ddd5b8"/><circle cx="70" cy="70" r="8" fill="#ddd5b8"/>
+            <line x1="60" y1="12" x2="60" y2="108" stroke="#c98a12" stroke-width="3" stroke-dasharray="5 4"/>
+            <path d="M28 30 A40 14 0 0 1 92 30" fill="none" stroke="#2c3e7a" stroke-width="3"/><path d="M92 30 l-9 -4 l2 9z" fill="#2c3e7a"/></svg>
+          <b>a rotation</b> ${sayR}<br>it turns on its axis<br><span class="fr">elle tourne sur elle-même</span></div>
+        <div><svg viewBox="0 0 120 120" aria-hidden="true">
+            <ellipse cx="60" cy="60" rx="46" ry="46" fill="none" stroke="#2c3e7a" stroke-width="2.5" stroke-dasharray="6 5"/>
+            <circle cx="60" cy="60" r="20" fill="#3d7bd8"/><path d="M48 52 q8 -6 14 2 q-4 8 -12 6z M64 64 q8 -2 8 6 q-6 4 -10 -2z" fill="#4caf50"/>
+            <circle cx="106" cy="60" r="9" fill="#f4efdc" stroke="#9aa0b8" stroke-width="2"/>
+            <path d="M88 22 l10 1 l-5 9z" fill="#2c3e7a"/></svg>
+          <b>a revolution</b> ${sayV}<br>it orbits around the Earth<br><span class="fr">elle tourne autour de la Terre</span></div>
+      </div>
+      <p class="lt">The Moon completes a <b>rotation</b> (it turns on its axis), as well as a <b>revolution</b>: it orbits around the <b>Earth</b>. ${say3}</p>
+      <p class="lt">The duration of the rotation and revolution is about <b>27 days</b>. ${say4}</p>
+      <p class="lt">As it orbits <b>the Earth</b>, it also <b>rotates</b>. So, it always shows us <b>the same side</b>. ${say5}</p>
+      <div class="key">💡 La rotation et la révolution durent le <b>même temps</b> (environ 27 jours) : c'est pour ça que la Lune nous montre <b>toujours la même face</b>.</div>
+    </div>
+
+    <div class="card">
+      <h2>3. Why don't we always see the same form of the Moon? <span class="fr">(pourquoi sa forme change)</span></h2>
+      <p class="lt">The Moon is visible because it is <b>illuminated by the Sun</b>. ${say6}</p>
+      <p class="lt">Its form seems to change because we only see the <b>part that is illuminated</b>: these are the <b>phases of the Moon</b>. ${say7}</p>
+      <p class="fr">La Lune ne produit pas sa propre lumière : elle est éclairée par le Soleil. Nous ne voyons que la partie éclairée, c'est pour ça que sa forme semble changer : ce sont les phases de la Lune.</p>
+    </div>
+
+    <div class="card">
+      <h2>4. The phases of the Moon <span class="fr">(les phases de la Lune)</span></h2>
+      <div class="phases" id="phases"></div>
+      <div class="tip">⚠️ <b>Attention à l'ordre :</b> après la pleine lune (5), on a d'abord <b>waning gibbous</b> (6), puis <b>last quarter</b> (7).</div>
+      <div class="key">🌙 <b>The Moon is a liar!</b> <span class="fr">(la Lune est menteuse)</span><br>
+        Quand elle ressemble à un <b>D</b>, elle n'est <b>pas</b> décroissante : elle grandit → <b>waxing</b> <span class="fr">(croissante)</span>.<br>
+        Quand elle ressemble à un <b>C</b>, elle n'est <b>pas</b> croissante : elle diminue → <b>waning</b> <span class="fr">(décroissante)</span>.</div>
+    </div>
+
+    <div class="card">
+      <h2>5. Vocabulary</h2>
+      <div class="vocab" id="vocab"></div>
+    </div>
+  </section>
+
+  <section id="quiz" class="hide"><div class="card" id="quizBox"></div></section>
+  <section id="name" class="hide"><div class="card" id="nameBox"></div></section>
+  <section id="order" class="hide"><div class="card" id="orderBox"></div></section>
+  <section id="spell" class="hide"><div class="card" id="spellBox"></div></section>
+
+  <section id="text" class="hide">
+    <div class="card">
+      <h2>Fix the text <span class="fr">(corrige le texte)</span></h2>
+      <p class="hint">Chaque texte contient des erreurs en anglais (orthographe ou mot faux). Clique sur un mot que tu crois faux : s'il l'est, il se corrige.</p>
+      <div class="tabs2" id="txtTabs"></div>
+      <div class="counter"><span class="g">✔ Trouvées : <span id="tFound">0</span> / <span id="tTotal"></span></span><span class="b">✘ Clics sur un mot juste : <span id="tMiss">0</span></span></div>
+      <div class="text" id="txt"></div>
+      <p class="tip" id="why">Clique sur les mots faux…</p>
+      <div class="row"><button class="btn alt" id="tShow">Voir la correction</button><button class="btn" id="tReset">Recommencer</button></div>
+    </div>
+  </section>
+</main>
+
+<script src="levelup.js" data-quiz="moon-cm2"></script>
+<script>
+const QUIZ_ID = 'moon-cm2';
+const $ = id => document.getElementById(id);
+const rnd = n => Math.floor(Math.random()*n);
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const store = { get(k){ try{ return localStorage.getItem(`${QUIZ_ID}_${k}`); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(`${QUIZ_ID}_${k}`, v); }catch(e){} } };
+const norm = s => s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').replace(/[.!?]+$/,'').trim();
+
+/* ---------- prononciation anglaise ---------- */
+let VOICE = null;
+function loadVoice(){ try { const v = speechSynthesis.getVoices(); VOICE = v.find(x => /en-GB/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) || null; } catch(e){} }
+try { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; } catch(e){}
+function say(t){ try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; if (VOICE) u.voice = VOICE; u.rate = .9; speechSynthesis.speak(u); } catch(e){} }
+const sayBtn = t => `<button class="say" data-say="${esc(t)}" aria-label="Écouter « ${esc(t)} »">🔊</button>`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.preventDefault(); e.stopPropagation(); say(b.dataset.say); } }, true);
+
+/* ---------- dessin d'une phase (hémisphère nord : la Lune croissante est éclairée à droite) ---------- */
+function moonSVG(f){                      // f : 0 = nouvelle lune, .25 = premier quartier, .5 = pleine lune, .75 = dernier quartier
+  const r = 40, c = 50, rx = Math.abs(Math.cos(2*Math.PI*f)) * r;
+  let lit = '';
+  if (f === .5) lit = `<circle cx="${c}" cy="${c}" r="${r}" fill="var(--lit)"/>`;
+  else if (f > 0) {
+    const waxing = f < .5, crescent = f < .25 || f > .75;
+    const outer = waxing ? 1 : 0;                       // demi-cercle éclairé : à droite (croissante) ou à gauche (décroissante)
+    const term  = waxing ? (crescent ? 0 : 1) : (crescent ? 1 : 0);
+    lit = `<path d="M${c} ${c-r} A${r} ${r} 0 0 ${outer} ${c} ${c+r} A${rx.toFixed(2)} ${r} 0 0 ${term} ${c} ${c-r}Z" fill="var(--lit)"/>`;
+  }
+  const craters = `<g fill="#000" opacity=".09"><circle cx="38" cy="36" r="7"/><circle cx="60" cy="60" r="9"/><circle cx="66" cy="32" r="4"/><circle cx="36" cy="64" r="5"/><circle cx="54" cy="78" r="4"/></g>`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="var(--dark)"/>${lit}${craters}<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#5a6280" stroke-width="1"/></svg>`;
+}
+
+/* ---------- données ---------- */
+const PH = [
+  {en:'New Moon',        fr:'nouvelle lune',        f:0},
+  {en:'Waxing crescent', fr:'premier croissant',    f:.125},
+  {en:'First quarter',   fr:'premier quartier',     f:.25},
+  {en:'Waxing gibbous',  fr:'gibbeuse croissante',  f:.375},
+  {en:'Full Moon',       fr:'pleine lune',          f:.5},
+  {en:'Waning gibbous',  fr:'gibbeuse décroissante',f:.625},
+  {en:'Last quarter',    fr:'dernier quartier',     f:.75},
+  {en:'Waning crescent', fr:'dernier croissant',    f:.875}
+];
+const VOCAB = [
+  ['the Moon','la Lune','🌙'], ['the Earth','la Terre','🌍'], ['the Sun','le Soleil','☀️'], ['a natural satellite','un satellite naturel','🛰️'],
+  ['to orbit','tourner autour (en orbite)','🔄'], ['rock','la roche','🪨'], ['smaller','plus petit','🤏'], ['a rotation','une rotation','🌀'],
+  ['an axis','un axe','📍'], ['a revolution','une révolution','⭕'], ['to rotate','tourner sur soi-même','🌀'], ['about 27 days','environ 27 jours','📅'],
+  ['the same side','la même face','🌕'], ['the form','la forme','🔵'], ['visible','visible','👀'], ['illuminated','éclairé','💡'],
+  ['a part','une partie','🍰'], ['a phase','une phase','🌗'], ['waxing','croissante (qui grandit)','📈'], ['waning','décroissante (qui diminue)','📉'],
+  ['a crescent','un croissant','🌒'], ['a quarter','un quartier','🌓'], ['gibbous','gibbeuse (bombée)','🌔'], ['full','plein(e)','🌕']
+];
+const LESSON_SAY = {
+  say1:"The Moon is a natural satellite of the Earth. This means that it orbits the Earth.",
+  say2:"It is composed of rock and it is much smaller than the Earth.",
+  sayR:"a rotation", sayV:"a revolution",
+  say3:"The Moon completes a rotation, it turns on its axis, as well as a revolution: it orbits around the Earth.",
+  say4:"The duration of the rotation and revolution is about 27 days.",
+  say5:"As it orbits the Earth, it also rotates. So, it always shows us the same side.",
+  say6:"The Moon is visible because it is illuminated by the Sun.",
+  say7:"Its form seems to change because we only see the part that is illuminated: these are the phases of the Moon."
+};
+
+/* ---------- rendu de la leçon ---------- */
+const lesson = $('lesson');
+lesson.innerHTML = lesson.innerHTML.replace(/\$\{(\w+)\}/g, (m,k) => LESSON_SAY[k] ? sayBtn(LESSON_SAY[k]) : m);
+$('phases').innerHTML = PH.map((p,k) => `<div class="ph"><span class="n">${k+1}</span>${moonSVG(p.f)}<b>${p.en}</b><span class="fr">${p.fr}</span><br>${sayBtn(p.en)}</div>`).join('');
+$('vocab').innerHTML = VOCAB.map(v => `<div><span>${v[2]}</span><span><b>${v[0]}</b><br><span class="fr">${v[1]}</span></span><span style="margin-left:auto">${sayBtn(v[0])}</span></div>`).join('');
+
+/* ---------- onglets ---------- */
+const SETUP = {};
+const TABS = ['lesson','quiz','name','order','spell','text'];
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x===b));
+  TABS.forEach(id => $(id).classList.toggle('hide', id!==b.dataset.tab));
+  const s = SETUP[b.dataset.tab]; if (s && !s.done) { s.done = true; s(); }
+  window.scrollTo({top:0});
+});
+function endScreen(box, title, score, total, key, wrong, again){
+  const old = parseInt(store.get(key))||0, best = Math.max(old, score); store.set(key, best);
+  LevelUp.save(key, score, total);
+  const pct = score/total;
+  const msg = pct===1 ? 'Perfect! 🏆' : pct>=0.8 ? 'Well done! 🌟' : pct>=0.5 ? 'Good job, keep going! 💪' : 'Read the lesson again and try again 📘';
+  box.innerHTML = `<h2>${title} — finished!</h2>
+    <div class="score">${score} / ${total}</div><p><b>${msg}</b><br>Meilleur score : ${best} / ${total}</p>
+    ${wrong.length ? `<h3>À revoir</h3><ul class="review">${wrong.map(w=>`<li>${w}</li>`).join('')}</ul>` : ''}
+    <div class="row"><button class="btn" id="eAgain">Play again ▶</button></div>`;
+  $('eAgain').onclick = again;
+}
+
+/* ---------- moteur QCM commun ---------- */
+function mcq(box, title, key, build){
+  let qs, i, score, wrong;
+  function start(){ qs = build(); i = 0; score = 0; wrong = []; LevelUp.reset(); show(); }
+  function show(){
+    const q = qs[i];
+    box.innerHTML = `<div class="q-top"><span>${title} · Question ${i+1} / ${qs.length}</span><span>Score : ${score}</span></div>
+      <div class="bar2"><i style="width:${i/qs.length*100}%"></i></div>
+      ${q.pic ? `<div class="moonbig">${q.pic}</div>` : ''}
+      <div class="prompt">${q.speak ? sayBtn(q.speak) : ''}<span>${q.html}</span></div>
+      <div class="opts${q.pics?' pics':''}">${q.opts.map(o=>`<button>${q.pics ? o.label : esc(o.label)}</button>`).join('')}</div>
+      <div class="fb" id="${key}Fb"></div>
+      <div class="row hide" id="${key}Next"><button class="btn">${i+1<qs.length?'Next →':'See my score'}</button></div>`;
+    box.querySelectorAll('.opts button').forEach((b,k) => b.onclick = () => {
+      const btns = box.querySelectorAll('.opts button'); btns.forEach(x => x.disabled = true);
+      const ok = q.opts[k].v === q.answer;
+      btns.forEach((x,j) => { if (q.opts[j].v===q.answer) x.classList.add('good'); else if (j===k) x.classList.add('bad'); });
+      if (ok) score++; else { wrong.push(q.recap); LevelUp.err(q.plain, q.answer, q.opts[k].v); }
+      const fb = $(`${key}Fb`); fb.className = 'fb ' + (ok?'ok':'ko');
+      fb.innerHTML = (ok ? '✔ <b>Well done!</b><br>' : '✘ <b>Not quite…</b><br>') + q.explain;
+      if (ok && q.sayAfter) say(q.sayAfter);
+      $(`${key}Next`).classList.remove('hide'); $(`${key}Next`).querySelector('button').focus();
+    });
+    $(`${key}Next`).querySelector('button').onclick = () => { i++; i<qs.length ? show() : endScreen(box,title,score,qs.length,key,wrong,start); };
+  }
+  start();
+}
+
+/* =====================================================
+   1. QUIZ — leçon + vocabulaire
+   ===================================================== */
+const BANK = [
+  {q:"The Moon is a ___ of the Earth.", r:"natural satellite", f:["planet","star","comet"]},
+  {q:"The Moon is a natural satellite of the Earth. This means that it ___ the Earth.", r:"orbits", f:["lights","heats","hides"]},
+  {q:"The Moon is composed of ___.", r:"rock", f:["gas","ice","water"]},
+  {q:"The Moon is much ___ than the Earth.", r:"smaller", f:["bigger","hotter","brighter"]},
+  {q:"When the Moon turns on its axis, it is a ___.", r:"rotation", f:["revolution","phase","quarter"]},
+  {q:"When the Moon orbits around the Earth, it is a ___.", r:"revolution", f:["rotation","phase","crescent"]},
+  {q:"The Moon completes a rotation, as well as a revolution: it orbits around the ___.", r:"Earth", f:["Sun","Moon","stars"]},
+  {q:"The duration of the rotation and revolution is about ___.", r:"27 days", f:["24 hours","7 days","365 days"]},
+  {q:"As it orbits the Earth, it also ___.", r:"rotates", f:["disappears","explodes","stops"]},
+  {q:"So, the Moon always shows us ___.", r:"the same side", f:["a different side every night","its dark side","the Sun"]},
+  {q:"Why does the Moon always show us the same side?", r:"Its rotation and its revolution take the same time.", f:["It doesn't move at all.","It turns faster than the Earth.","The Sun hides the other side."]},
+  {q:"The Moon is visible because it is ___.", r:"illuminated by the Sun", f:["made of light","illuminated by the Earth","very hot"]},
+  {q:"Does the Moon make its own light?", r:"No, it is illuminated by the Sun.", f:["Yes, like a lamp.","Yes, like the Sun."]},
+  {q:"Its form seems to change because we only see the part that is ___.", r:"illuminated", f:["dark","smaller","hidden"]},
+  {q:"These are the ___ of the Moon.", r:"phases", f:["places","faces","planets"]},
+  {q:"How many phases of the Moon are there on the sheet?", r:"8", f:["4","6","12"]},
+  {q:"Which phase comes after the New Moon?", r:"Waxing crescent", f:["Waning crescent","Full Moon","Last quarter"]},
+  {q:"Which phase comes between the first quarter and the Full Moon?", r:"Waxing gibbous", f:["Waning gibbous","Waxing crescent","Last quarter"]},
+  {q:"Which phase comes just after the Full Moon?", r:"Waning gibbous", f:["Last quarter","Waxing gibbous","New Moon"]},
+  {q:"Which phase comes just after the waning gibbous?", r:"Last quarter", f:["First quarter","Full Moon","Waxing crescent"]},
+  {q:"Which phase comes just before the New Moon?", r:"Waning crescent", f:["Waxing crescent","First quarter","Full Moon"]},
+  {q:"When we see the whole illuminated side of the Moon, it is the ___.", r:"Full Moon", f:["New Moon","First quarter","Waning crescent"]},
+  {q:"\"Waxing\" means that the illuminated part…", r:"gets bigger (croissante)", f:["gets smaller (décroissante)","stays the same"]},
+  {q:"\"Waning\" means that the illuminated part…", r:"gets smaller (décroissante)", f:["gets bigger (croissante)","stays the same"]},
+  {q:"Which star illuminates the Moon?", r:"the Sun", f:["the Earth","the North Star","Mars"]}
+];
+const NB_QUIZ = 15;
+function vocabQuestions(n){
+  return shuffle(VOCAB).slice(0, n).map((v,k) => {
+    const others = shuffle(VOCAB.filter(x => x !== v));
+    return k % 2 === 0
+      ? {q:`What is « ${v[1]} » in English? ${v[2]}`, r:v[0], f:others.slice(0,3).map(x=>x[0]), en:v[0]}
+      : {q:`What does « ${v[0]} » mean? ${v[2]}`, r:v[1], f:others.slice(0,3).map(x=>x[1]), en:v[0]};
+  });
+}
+SETUP.quiz = function(){
+  mcq($('quizBox'), 'Quiz', 'quiz', () => shuffle([...shuffle(BANK).slice(0, NB_QUIZ - 4), ...vocabQuestions(4)]).map(q => {
+    const full = q.q.includes('___') ? esc(q.q).replace('___', `<b>${esc(q.r)}</b>`) : `${esc(q.q)} → <b>${esc(q.r)}</b>`;
+    return { html: esc(q.q).replace('___','<b style="color:var(--accent)">_____</b>'), plain: q.q, speak: q.en || q.q.replace('___','…'),
+      opts: shuffle([q.r, ...q.f]).map(o => ({label:o, v:o})), answer: q.r, explain: full, recap: full,
+      sayAfter: q.q.includes('___') ? q.q.replace('___', q.r) : null };
+  }));
+};
+
+/* =====================================================
+   2. NAME THE PHASE — image → nom, nom → image
+   ===================================================== */
+const NB_NAME = 12;
+SETUP.name = function(){
+  mcq($('nameBox'), 'Name the phase', 'phases', () => {
+    const list = [...shuffle(PH), ...shuffle(PH)].slice(0, NB_NAME);
+    return list.map((p,k) => {
+      const others = shuffle(PH.filter(x => x !== p)).slice(0,3);
+      const n = PH.indexOf(p) + 1;
+      const explain = `${moonSVG(p.f).replace('<svg','<svg style="width:48px;height:48px;vertical-align:middle;background:var(--sky);border-radius:8px;margin-right:6px"')} <b>${p.en}</b> <span class="fr">(${p.fr})</span> — phase n° ${n}`;
+      if (k % 2 === 0) return { pic: moonSVG(p.f), html:'What is this phase of the Moon?', plain:`Phase n° ${n} : quel nom ?`, speak:'What is this phase of the Moon?',
+        opts: shuffle([p, ...others]).map(o => ({label:o.en, v:o.en})), answer:p.en, explain, recap: explain, sayAfter: p.en };
+      return { html:`Which picture shows the <b>${p.en}</b>?`, plain:`Quelle image : ${p.en} ?`, speak:`Which picture shows the ${p.en}?`, pics:true,
+        opts: shuffle([p, ...others]).map(o => ({label:moonSVG(o.f), v:o.en})), answer:p.en, explain, recap: explain, sayAfter: p.en };
+    });
+  });
+};
+
+/* =====================================================
+   3. IN ORDER — remettre les 8 phases dans l'ordre
+   ===================================================== */
+SETUP.order = function(){
+  const box = $('orderBox');
+  function menu(){
+    box.innerHTML = `<h2>Put the phases in order 🔄</h2>
+      <p>Clique sur les phases <b>dans l'ordre</b>, en commençant par la <b>New Moon</b> (nouvelle lune). Un mauvais choix compte une erreur.</p>
+      <div class="row"><button class="btn" data-m="names">🌗 With names (avec les noms)</button><button class="btn alt" data-m="pics">🌑 Pictures only (images seules)</button></div>`;
+    box.querySelectorAll('[data-m]').forEach(b => b.onclick = () => play(b.dataset.m));
+  }
+  function play(mode){
+    let placed = 0, errors = 0; LevelUp.reset();
+    box.innerHTML = `<h2>Put the phases in order ${mode==='pics'?'— pictures only':''}</h2>
+      <p id="oMsg">Clique sur la phase n° <b id="oNum">1</b>…</p>
+      <div class="slots">${PH.map((_,j)=>`<div class="slot" id="os${j}">${j+1}</div>`).join('')}</div>
+      <div class="pool" id="oPool">${shuffle(PH.map((_,j)=>j)).map(j=>`<button data-j="${j}">${moonSVG(PH[j].f)}${mode==='names'?PH[j].en:''}</button>`).join('')}</div>
+      <p class="hint">Erreurs : <b id="oErr">0</b></p>`;
+    box.querySelectorAll('#oPool button').forEach(b => b.onclick = () => {
+      const j = +b.dataset.j;
+      if (j === placed){
+        const s = $('os'+j); s.className = 'slot filled'; s.innerHTML = `${moonSVG(PH[j].f)}${PH[j].en}`;
+        b.remove(); say(PH[j].en); placed++;
+        if (placed === PH.length) return finish(mode, errors);
+        $('oNum').textContent = placed + 1;
+      } else {
+        errors++; $('oErr').textContent = errors;
+        LevelUp.err(`In order: phase n° ${placed+1}`, PH[placed].en, PH[j].en);
+        b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+      }
+    });
+  }
+  function finish(mode, errors){
+    const n = PH.length, score = Math.max(0, n - errors), k = 'ordre-' + mode;
+    store.set(k, Math.max(parseInt(store.get(k))||0, score));
+    LevelUp.save(k, n, n + errors);
+    $('oMsg').innerHTML = errors === 0 ? '🏆 <b>Perfect order!</b> The phases make a full cycle, then it starts again with the New Moon.'
+      : `🎉 <b>Finished!</b> ${errors} mistake${errors>1?'s':''}. Remember: after the Full Moon → waning gibbous → last quarter.`;
+    $('oPool').innerHTML = `<div class="row" style="margin:0"><button class="btn" id="oAgain">Play again ▶</button><button class="btn alt" id="oMenu">Other mode</button></div>`;
+    $('oAgain').onclick = () => play(mode); $('oMenu').onclick = menu;
+  }
+  menu();
+};
+
+/* =====================================================
+   4. SPELLING — dictée
+   ===================================================== */
+const SPELL = [
+  ['moon','lune','🌙'], ['earth','Terre','🌍'], ['sun','Soleil','☀️'], ['satellite','satellite','🛰️'], ['natural','naturel','🌿'],
+  ['orbits','tourne autour','🔄'], ['rock','roche','🪨'], ['smaller','plus petit','🤏'], ['rotation','rotation','🌀'], ['revolution','révolution','⭕'],
+  ['axis','axe','📍'], ['days','jours','📅'], ['side','face, côté','🌕'], ['form','forme','🔵'], ['visible','visible','👀'],
+  ['illuminated','éclairé','💡'], ['phases','phases','🌗'], ['crescent','croissant','🌒'], ['quarter','quartier','🌓'], ['gibbous','gibbeuse','🌔'],
+  ['waxing','croissante','📈'], ['waning','décroissante','📉'], ['full','pleine','🌕'], ['new','nouvelle','🌑']
+];
+const NB_SPELL = 10;
+SETUP.spell = function(){
+  const box = $('spellBox'); let qs, i, score, wrong, locked;
+  function start(){ qs = shuffle(SPELL).slice(0, NB_SPELL); i = 0; score = 0; wrong = []; LevelUp.reset(); show(); }
+  function show(){
+    locked = false; const w = qs[i];
+    box.innerHTML = `<div class="q-top"><span>Word ${i+1} / ${qs.length}</span><span>Score : ${score}</span></div>
+      <div class="bar2"><i style="width:${i/qs.length*100}%"></i></div>
+      <p class="hint" style="margin-top:0">Écoute le mot 🔊, puis écris-le en anglais.</p>
+      <div class="big-e">${w[2]}</div>
+      <p style="text-align:center;margin:0 0 12px"><button class="btn alt" data-say="${esc(w[0])}">🔊 Listen</button> <span class="fr" style="margin-left:8px">(${esc(w[1])})</span></p>
+      <form class="answer" id="spF" style="justify-content:center"><input id="spIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Écris le mot en anglais"><button class="btn">OK</button></form>
+      <div class="fb" id="spFb"></div>
+      <div class="row hide" id="spNext" style="justify-content:center"><button class="btn">${i+1<qs.length?'Next →':'See my score'}</button></div>`;
+    setTimeout(() => say(w[0]), 250);
+    const inp = $('spIn'); inp.focus();
+    $('spF').onsubmit = e => { e.preventDefault(); if (locked) return next();
+      const v = norm(inp.value); if (!v) return;
+      locked = true; inp.readOnly = true;
+      const ok = v === w[0];
+      inp.classList.add(ok?'good':'bad');
+      if (ok) score++; else { wrong.push(`${w[2]} <b>${esc(w[0])}</b> (${esc(w[1])}) — tu as écrit <s>${esc(inp.value)}</s>`); LevelUp.err(`Spelling: ${w[1]}`, w[0], inp.value); }
+      const fb = $('spFb'); fb.className = 'fb ' + (ok?'ok':'ko');
+      fb.innerHTML = ok ? `✔ <b>Great!</b> ${esc(w[0])}` : `✘ The right spelling is: <b style="letter-spacing:2px">${esc(w[0]).split('').join(' ')}</b> ${sayBtn(w[0])}`;
+      $('spNext').classList.remove('hide'); $('spNext').querySelector('button').focus();
+    };
+    $('spNext').querySelector('button').onclick = next;
+  }
+  function next(){ i++; i<qs.length ? show() : endScreen(box,'Spelling',score,qs.length,'spelling',wrong,start); }
+  start();
+};
+
+/* =====================================================
+   5. FIX THE TEXT — [faux|juste|explication]
+   ===================================================== */
+const TEXTES = [
+  {t:'What is the Moon?', s:"The Moon is a natural [satelite|satellite|satellite : deux l.] of the Earth. This means that it [orbites|orbits|orbits : orbit + s, sans e.] the Earth. It is composed of [roc|rock|rock : -ck à la fin.] and it is much [biger|smaller|La Lune est beaucoup plus PETITE que la Terre : smaller.] than the Earth."},
+  {t:'Movements', s:"The Moon completes a rotation (it turns on its [axe|axis|En anglais : axis.]), as well as a [revolusion|revolution|revolution : -tion à la fin.]: it orbits around the [Sun|Earth|La Lune tourne autour de la Terre (Earth).]. The duration of the rotation and revolution is about [72|27|Environ 27 jours, pas 72 !] days. So, it always shows us the same [sid|side|side : avec un e.]."},
+  {t:'Phases', s:"The Moon is visible because it is [iluminated|illuminated|illuminated : deux l.] by the Sun. Its form seems to change because we only see the part that is illuminated: these are the [places|phases|phases = les phases (places = les lieux).] of the Moon. After the New Moon, we see a [waxsing|waxing|waxing : pas de s.] crescent. After the Full Moon comes the [last quarter|waning gibbous|Après la pleine lune vient d'abord la waning gibbous, puis le last quarter.], then the last quarter and the waning [cresent|crescent|crescent : -sc- au milieu.]."}
+];
+SETUP.text = function(){
+  let cur = 0, tFound, tMiss, tTotal, saved;
+  function tabs(){
+    $('txtTabs').innerHTML = TEXTES.map((x,k)=>`<button class="${k===cur?'on':''}">${k+1}. ${x.t}</button>`).join('');
+    $('txtTabs').querySelectorAll('button').forEach((b,k) => b.onclick = () => { cur = k; build(); });
+  }
+  function build(){
+    tabs(); tFound = 0; tMiss = 0; tTotal = 0; saved = false;
+    const T = TEXTES[cur], txt = $('txt'); txt.innerHTML = ''; $('why').textContent = 'Clique sur les mots faux…';
+    const re = /\[([^|\]]+)\|([^|\]]+)\|([^\]]+)\]/g; let last = 0, m;
+    const addPlain = str => str.split(/(\s+)/).forEach(tok => {
+      if (!tok) return;
+      if (/^\s+$/.test(tok) || /^[.,;:!?«»()]+$/.test(tok)) { txt.appendChild(document.createTextNode(tok)); return; }
+      const s = document.createElement('span'); s.className = 'w'; s.textContent = tok;
+      s.onclick = () => { tMiss++; upd(); s.classList.remove('miss'); void s.offsetWidth; s.classList.add('miss'); setTimeout(()=>s.classList.remove('miss'),600); };
+      txt.appendChild(s);
+    });
+    while ((m = re.exec(T.s))) {
+      addPlain(T.s.slice(last, m.index));
+      const s = document.createElement('span'); s.className = 'w err'; s.textContent = m[1];
+      s.dataset.bad = m[1]; s.dataset.ok = m[2]; s.dataset.why = m[3];
+      s.onclick = () => { if (s.dataset.done) return;
+        s.dataset.done = 1; s.textContent = s.dataset.ok; s.classList.add('found'); tFound++; say(s.dataset.ok);
+        $('why').innerHTML = `✔ <b>${esc(s.dataset.bad)} → ${esc(s.dataset.ok)}</b> : ${esc(s.dataset.why)}`; upd(); };
+      txt.appendChild(s); tTotal++; last = re.lastIndex;
+    }
+    addPlain(T.s.slice(last));
+    $('tTotal').textContent = tTotal; upd();
+  }
+  function upd(){
+    $('tFound').textContent = tFound; $('tMiss').textContent = tMiss;
+    if (tFound === tTotal && tTotal && !saved) {
+      saved = true; LevelUp.reset(); LevelUp.save('texte-' + (cur+1), tTotal, tTotal + tMiss);
+      $('why').innerHTML = `🎉 <b>All mistakes found!</b> (${tMiss} clic${tMiss>1?'s':''} sur des mots justes)<br>✍️ Recopie le texte corrigé dans ton cahier, puis passe au texte suivant.`;
+    }
+  }
+  $('tShow').onclick = () => {
+    const list = [];
+    document.querySelectorAll('#txt .err').forEach(s => {
+      list.push(`<li><b>${esc(s.dataset.bad)} → ${esc(s.dataset.ok)}</b> : ${esc(s.dataset.why)}</li>`);
+      if (s.dataset.done) return; s.dataset.done = 1;
+      s.innerHTML = `<s>${esc(s.dataset.bad)}</s>${esc(s.dataset.ok)}`; s.classList.add('shown');
+    });
+    $('why').innerHTML = `<b>Corrections :</b><ul class="review">${list.join('')}</ul>`;
+  };
+  $('tReset').onclick = build;
+  build();
+};
+</script>
+</body>
+</html>
