@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Les verbes irréguliers anglais — learn à write (4e)</title>
-<meta name="description" content="Réviser les verbes irréguliers anglais de learn à write : base verbale, prétérit, participe passé et sens. Liste avec astuces, quiz, écrire les formes, familles de verbes et défi chrono.">
+<title>Les verbes irréguliers anglais — be à write (4e)</title>
+<meta name="description" content="Réviser les verbes irréguliers anglais de be à write : base verbale, prétérit, participe passé et sens. Liste avec astuces, quiz, écrire les formes, familles de verbes et défi chrono.">
 <meta name="themes" content="anglais, verbes irréguliers, prétérit, participe passé, 4e">
 <style>
   :root{
@@ -115,7 +115,7 @@
   <div class="wrap">
     <a class="back" href="index.html">← Tous les quiz</a>
     <h1>Les verbes irréguliers <span class="badge">4e</span></h1>
-    <p class="sub">De <b>learn</b> à <b>write</b> : base verbale, prétérit, participe passé</p>
+    <p class="sub">De <b>be</b> à <b>write</b> : base verbale, prétérit, participe passé</p>
     <nav id="tabs">
       <button data-tab="lecon" class="on">📘 Liste et astuces</button>
       <button data-tab="quiz">✏️ Quiz</button>
@@ -148,17 +148,24 @@
       <h2>2. Astuces : les verbes qui se ressemblent</h2>
       <p>On retient mieux les verbes par familles :</p>
       <div class="fam">
-        <div><b>i → a → u</b><br>sing sang sung · ring rang rung · swim swam swum</div>
-        <div><b>-t au prétérit</b><br>sleep slept · sweep swept · mean meant · lend lent · send sent · spend spent · smell smelt · learn learnt</div>
-        <div><b>-ought / -aught</b><br>think thought · teach taught</div>
-        <div><b>o → o + en</b><br>speak spoke spoken · steal stole stolen · wake woke woken</div>
-        <div><b>-ore → -orn</b><br>tear tore torn · wear wore worn</div>
-        <div><b>participe en -n / -en</b><br>take took taken · shake shook shaken · ride rode ridden · rise rose risen · write wrote written · see saw seen</div>
-        <div><b>-ew / -own</b><br>throw threw thrown · show showed shown</div>
-        <div><b>3 formes identiques</b><br>let · put · set · shut · spread · read</div>
+        <div><b>i → a → u</b><br>begin began begun · drink drank drunk · sing sang sung · ring rang rung · swim swam swum</div>
+        <div><b>-ought / -aught</b><br>bring brought · buy bought · fight fought · think thought · catch caught · teach taught</div>
+        <div><b>-t au prétérit</b><br>build built · burn burnt · dream dreamt · feel felt · keep kept · sleep slept · sweep swept · mean meant · lend lent · send sent · spend spent · smell smelt · learn learnt</div>
+        <div><b>ee / ea → e</b><br>bleed bled · feed fed · lead led · meet met</div>
+        <div><b>-ew / -own</b><br>blow blew blown · draw drew drawn · fly flew flown · grow grew grown · know knew known · throw threw thrown · show showed shown</div>
+        <div><b>o → o + en</b><br>break broke broken · choose chose chosen · freeze froze frozen · forget forgot forgotten · speak spoke spoken · steal stole stolen · wake woke woken</div>
+        <div><b>-ore → -orn</b><br>bear bore born · tear tore torn · wear wore worn</div>
+        <div><b>participe en -n / -en</b><br>eat ate eaten · fall fell fallen · give gave given · forgive forgave forgiven · drive drove driven · bite bit bitten · hide hid hidden · take took taken · ride rode ridden · write wrote written · see saw seen</div>
+        <div><b>participe = base</b><br>come came come · become became become · run ran run</div>
+        <div><b>3 formes identiques</b><br>bet · burst · cost · cut · hit · hurt · let · put · set · shut · spread · read</div>
       </div>
       <div class="tip">⚠️ <b>Pièges</b>
         <ul>
+          <li><b>be → was / were → been</b> : <b>was</b> avec I, he, she, it ; <b>were</b> avec you, we, they.</li>
+          <li><b>go → went → gone</b> et <b>do → did → done</b> : trois formes qui ne se ressemblent pas du tout.</li>
+          <li><b>beat → beat → beaten</b> : le prétérit est comme la base, mais pas le participe.</li>
+          <li><b>get → got → got</b> (anglais britannique) ou <b>gotten</b> (anglais américain).</li>
+          <li><b>fly</b> = voler dans les airs ; <b>steal</b> = voler (dérober). <b>fight</b> = se battre ; <b>beat</b> = battre (vaincre).</li>
           <li><b>read</b> s'écrit pareil, mais se prononce /ri:d/ au présent et <b>/red/</b> au prétérit et au participe.</li>
           <li><b>run → ran → run</b> : le participe passé redevient comme la base.</li>
           <li><b>lie → lay → lain</b> (être allongé) : ne pas confondre avec <i>lay</i> (poser).</li>
@@ -204,64 +211,116 @@ const setBest = (k,v) => LS.set(bestKey(k), v);
 /* =====================================================================
    LA FICHE : base, prétérit, participe passé, français, phrase d'exemple
    Dans la phrase, ___ = le trou ; P = il faut le prétérit, PP = le participe.
+   Dernière colonne = partie de la fiche (n1 : be → cut, n2 : do → lead, a : learn → send, b : set → write).
    ===================================================================== */
 const DATA = [
-  ['learn','learnt / learned','learnt / learned','apprendre', 'P', 'Last year, I ___ (learn) to swim.'],
-  ['leave','left','left','quitter / partir', 'PP', 'Hurry up! The train has already ___ (leave).'],
-  ['lend','lent','lent','prêter', 'P', 'My friend ___ (lend) me his bike yesterday.'],
-  ['let','let','let','laisser / permettre', 'P', 'Mum ___ (let) us watch a film last night.'],
-  ['lie','lay','lain','être allongé', 'P', 'Yesterday, the dog ___ (lie) in the sun all afternoon.'],
-  ['light','lit','lit','allumer / éclairer', 'P', 'Dad ___ (light) the candles on the cake.'],
-  ['lose','lost','lost','perdre', 'PP', 'Oh no! I have ___ (lose) my keys.'],
-  ['make','made','made','fabriquer / faire', 'P', 'She ___ (make) a cake for my birthday last Sunday.'],
-  ['mean','meant','meant','signifier', 'P', 'I didn\'t understand what he ___ (mean).'],
-  ['meet','met','met','rencontrer', 'PP', 'Have you ever ___ (meet) a famous person?'],
-  ['pay','paid','paid','payer', 'P', 'We ___ (pay) for the tickets yesterday.'],
-  ['put','put','put','mettre', 'PP', 'Where have you ___ (put) my phone?'],
-  ['read','read','read','lire', 'PP', 'I have ___ (read) all the Harry Potter books.'],
-  ['ride','rode','ridden','monter (à vélo, à cheval)', 'PP', 'Have you ever ___ (ride) a horse?'],
-  ['ring','rang','rung','sonner', 'P', 'The bell ___ (ring) at 8 o\'clock this morning.'],
-  ['rise','rose','risen','se lever / augmenter', 'P', 'The sun ___ (rise) at 7 this morning.'],
-  ['run','ran','run','courir', 'PP', 'Tom has ___ (run) ten kilometres today.'],
-  ['say','said','said','dire', 'P', 'She ___ (say) hello to everybody.'],
-  ['see','saw','seen','voir', 'PP', 'I have never ___ (see) the sea.'],
-  ['sell','sold','sold','vendre', 'P', 'They ___ (sell) their house last month.'],
-  ['send','sent','sent','envoyer', 'P', 'I ___ (send) you an e-mail two days ago.'],
-  ['set','set','set','poser / fixer', 'P', 'We ___ (set) the table before dinner last night.'],
-  ['sit','sat','sat','s\'asseoir', 'P', 'The teacher ___ (sit) down at her desk.'],
-  ['shake','shook','shaken','secouer', 'PP', 'The town was ___ (shake) by the earthquake.'],
-  ['shine','shone','shone','briller', 'P', 'The sun ___ (shine) all day yesterday.'],
-  ['shoot','shot','shot','tirer / tourner un film', 'PP', 'This film was ___ (shoot) in New York.'],
-  ['show','showed','shown','montrer', 'PP', 'Have you ___ (show) your drawing to your mum?'],
-  ['shut','shut','shut','fermer', 'P', 'Somebody ___ (shut) the door five minutes ago.'],
-  ['sing','sang','sung','chanter', 'P', 'We ___ (sing) Happy Birthday to Grandma last night.'],
-  ['sleep','slept','slept','dormir', 'P', 'I ___ (sleep) badly last night.'],
-  ['smell','smelt','smelt','sentir', 'P', 'The kitchen ___ (smell) of chocolate yesterday.'],
-  ['speak','spoke','spoken','parler', 'PP', 'Have you ___ (speak) to your teacher?'],
-  ['spend','spent','spent','dépenser / passer du temps', 'P', 'We ___ (spend) our holidays in Scotland last summer.'],
-  ['spread','spread','spread','étaler / répandre', 'P', 'This morning, she ___ (spread) butter on her toast.'],
-  ['stand','stood','stood','se tenir debout', 'PP', 'We have ___ (stand) in the queue for an hour!'],
-  ['steal','stole','stolen','voler (dérober)', 'PP', 'My bike was ___ (steal) last week.'],
-  ['swim','swam','swum','nager', 'PP', 'Have you ever ___ (swim) in the ocean?'],
-  ['sweep','swept','swept','balayer', 'P', 'He ___ (sweep) the floor after lunch.'],
-  ['take','took','taken','prendre', 'PP', 'Who has ___ (take) my pen?'],
-  ['throw','threw','thrown','jeter', 'P', 'He ___ (throw) the ball to his dog.'],
-  ['teach','taught','taught','enseigner', 'P', 'Mrs Smith ___ (teach) us English last year.'],
-  ['tear','tore','torn','déchirer', 'PP', 'Oops! I have ___ (tear) my jeans.'],
-  ['tell','told','told','raconter / dire', 'P', 'Grandpa ___ (tell) us a funny story yesterday.'],
-  ['think','thought','thought','penser', 'P', 'I ___ (think) about you yesterday.'],
-  ['understand','understood','understood','comprendre', 'PP', 'Have you ___ (understand) the lesson?'],
-  ['wake up','woke','woken','se réveiller', 'P', 'I ___ (wake) up at 6 this morning.'],
-  ['wear','wore','worn','porter (un vêtement)', 'PP', 'She has ___ (wear) her new dress only once.'],
-  ['win','won','won','gagner', 'P', 'Our team ___ (win) the match last Saturday.'],
-  ['write','wrote','written','écrire', 'PP', 'This book was ___ (write) by Roald Dahl.'],
+  ['be','was / were','been','être', 'P', 'Yesterday, I ___ (be) ill, so I stayed at home.', 'n1'],
+  ['bear','bore','born','porter / supporter', 'PP', 'My little brother was ___ (bear) in 2015.', 'n1'],
+  ['beat','beat','beaten','battre', 'PP', 'Our team has never ___ (beat) them!', 'n1'],
+  ['become','became','become','devenir', 'P', 'Two years ago, she ___ (become) a doctor.', 'n1'],
+  ['begin','began','begun','commencer', 'P', 'The film ___ (begin) at 8 o\'clock last night.', 'n1'],
+  ['bet','bet','bet','parier', 'P', 'Last week, Tom ___ (bet) me five euros that it would rain.', 'n1'],
+  ['bite','bit','bitten','mordre', 'PP', 'The postman was ___ (bite) by a dog.', 'n1'],
+  ['bleed','bled','bled','saigner', 'P', 'He fell off his bike and his knee ___ (bleed) a lot.', 'n1'],
+  ['blow (one\'s nose)','blew','blown','souffler (se moucher)', 'P', 'At my party last year, I ___ (blow) out twelve candles.', 'n1'],
+  ['break','broke','broken','casser', 'PP', 'Oh no! I have ___ (break) my glasses.', 'n1'],
+  ['bring','brought','brought','apporter', 'P', 'Yesterday, Grandma ___ (bring) us a big cake.', 'n1'],
+  ['build','built','built','construire', 'PP', 'This castle was ___ (build) in the 12th century.', 'n1'],
+  ['burn','burnt','burnt','brûler', 'P', 'I ___ (burn) my finger on the oven this morning.', 'n1'],
+  ['burst','burst','burst','éclater', 'P', 'The balloon ___ (burst) when the cat jumped on it.', 'n1'],
+  ['buy','bought','bought','acheter', 'P', 'Last Saturday, Mum ___ (buy) me new trainers.', 'n1'],
+  ['catch','caught','caught','attraper', 'P', 'The goalkeeper ___ (catch) the ball.', 'n1'],
+  ['choose','chose','chosen','choisir', 'PP', 'Have you ___ (choose) a book for the holidays?', 'n1'],
+  ['come','came','come','venir', 'P', 'My cousins ___ (come) to see us last weekend.', 'n1'],
+  ['cost','cost','cost','coûter', 'P', 'My new phone ___ (cost) 200 euros.', 'n1'],
+  ['cut','cut','cut','couper', 'P', 'Dad ___ (cut) the bread for breakfast this morning.', 'n1'],
+  ['do','did','done','faire', 'PP', 'Have you ___ (do) your homework?', 'n2'],
+  ['draw','drew','drawn','dessiner', 'P', 'Yesterday, Louise ___ (draw) a horse.', 'n2'],
+  ['dream','dreamt','dreamt','rêver', 'P', 'Last night, I ___ (dream) of a big dragon.', 'n2'],
+  ['drink','drank','drunk','boire', 'P', 'After the match, we ___ (drink) a lot of water.', 'n2'],
+  ['drive','drove','driven','conduire', 'PP', 'Have you ever ___ (drive) a tractor?', 'n2'],
+  ['eat','ate','eaten','manger', 'PP', 'I have never ___ (eat) snails.', 'n2'],
+  ['fall','fell','fallen','tomber', 'P', 'Last winter, I ___ (fall) on the ice.', 'n2'],
+  ['feed','fed','fed','nourrir', 'PP', 'Have you ___ (feed) the cat this morning?', 'n2'],
+  ['feel','felt','felt','ressentir', 'P', 'Yesterday, I ___ (feel) very tired after school.', 'n2'],
+  ['fight','fought','fought','se battre', 'P', 'The two cats ___ (fight) in the garden last night.', 'n2'],
+  ['find','found','found','trouver', 'PP', 'Good news! I have ___ (find) my keys.', 'n2'],
+  ['fly','flew','flown','voler (dans les airs)', 'P', 'Last summer, we ___ (fly) to London.', 'n2'],
+  ['forbid','forbade','forbidden','interdire', 'PP', 'Mobile phones are ___ (forbid) in class.', 'n2'],
+  ['forget','forgot','forgotten','oublier', 'PP', 'Oh no! I have ___ (forget) my English book.', 'n2'],
+  ['forgive','forgave','forgiven','pardonner', 'P', 'She ___ (forgive) her brother for breaking her phone.', 'n2'],
+  ['freeze','froze','frozen','geler', 'PP', 'In January, the lake was ___ (freeze).', 'n2'],
+  ['get (into)','got','got / gotten','obtenir (monter dans)', 'P', 'This morning, I ___ (get) into the bus at 7.', 'n2'],
+  ['give','gave','given','donner', 'P', 'For my birthday, my parents ___ (give) me a bike.', 'n2'],
+  ['go','went','gone','aller', 'P', 'Last summer, we ___ (go) to Spain.', 'n2'],
+  ['grow','grew','grown','pousser / grandir', 'PP', 'You have ___ (grow) a lot this year!', 'n2'],
+  ['hang','hung','hung','suspendre', 'P', 'We ___ (hang) the decorations on the Christmas tree.', 'n2'],
+  ['have','had','had','avoir', 'P', 'Yesterday, we ___ (have) pizza for dinner.', 'n2'],
+  ['hear','heard','heard','entendre', 'PP', 'Have you ___ (hear) the news?', 'n2'],
+  ['hide','hid','hidden','cacher', 'PP', 'The treasure was ___ (hide) under a tree.', 'n2'],
+  ['hit','hit','hit','frapper', 'P', 'Yesterday, he ___ (hit) the ball very hard.', 'n2'],
+  ['hold','held','held','tenir', 'P', 'The little girl ___ (hold) her mum\'s hand.', 'n2'],
+  ['hurt','hurt','hurt','blesser', 'P', 'I ___ (hurt) my leg during the PE lesson.', 'n2'],
+  ['keep','kept','kept','garder', 'P', 'Grandpa ___ (keep) all his old photos in a box.', 'n2'],
+  ['know','knew','known','savoir / connaître', 'PP', 'I have ___ (know) Lucas since primary school.', 'n2'],
+  ['lead','led','led','mener', 'P', 'The guide ___ (lead) us to the top of the mountain.', 'n2'],
+  ['learn','learnt / learned','learnt / learned','apprendre', 'P', 'Last year, I ___ (learn) to swim.', 'a'],
+  ['leave','left','left','quitter / partir', 'PP', 'Hurry up! The train has already ___ (leave).', 'a'],
+  ['lend','lent','lent','prêter', 'P', 'My friend ___ (lend) me his bike yesterday.', 'a'],
+  ['let','let','let','laisser / permettre', 'P', 'Mum ___ (let) us watch a film last night.', 'a'],
+  ['lie','lay','lain','être allongé', 'P', 'Yesterday, the dog ___ (lie) in the sun all afternoon.', 'a'],
+  ['light','lit','lit','allumer / éclairer', 'P', 'Dad ___ (light) the candles on the cake.', 'a'],
+  ['lose','lost','lost','perdre', 'PP', 'Oh no! I have ___ (lose) my keys.', 'a'],
+  ['make','made','made','fabriquer / faire', 'P', 'She ___ (make) a cake for my birthday last Sunday.', 'a'],
+  ['mean','meant','meant','signifier', 'P', 'I didn\'t understand what he ___ (mean).', 'a'],
+  ['meet','met','met','rencontrer', 'PP', 'Have you ever ___ (meet) a famous person?', 'a'],
+  ['pay','paid','paid','payer', 'P', 'We ___ (pay) for the tickets yesterday.', 'a'],
+  ['put','put','put','mettre', 'PP', 'Where have you ___ (put) my phone?', 'a'],
+  ['read','read','read','lire', 'PP', 'I have ___ (read) all the Harry Potter books.', 'a'],
+  ['ride','rode','ridden','monter (à vélo, à cheval)', 'PP', 'Have you ever ___ (ride) a horse?', 'a'],
+  ['ring','rang','rung','sonner', 'P', 'The bell ___ (ring) at 8 o\'clock this morning.', 'a'],
+  ['rise','rose','risen','se lever / augmenter', 'P', 'The sun ___ (rise) at 7 this morning.', 'a'],
+  ['run','ran','run','courir', 'PP', 'Tom has ___ (run) ten kilometres today.', 'a'],
+  ['say','said','said','dire', 'P', 'She ___ (say) hello to everybody.', 'a'],
+  ['see','saw','seen','voir', 'PP', 'I have never ___ (see) the sea.', 'a'],
+  ['sell','sold','sold','vendre', 'P', 'They ___ (sell) their house last month.', 'a'],
+  ['send','sent','sent','envoyer', 'P', 'I ___ (send) you an e-mail two days ago.', 'a'],
+  ['set','set','set','poser / fixer', 'P', 'We ___ (set) the table before dinner last night.', 'b'],
+  ['sit','sat','sat','s\'asseoir', 'P', 'The teacher ___ (sit) down at her desk.', 'b'],
+  ['shake','shook','shaken','secouer', 'PP', 'The town was ___ (shake) by the earthquake.', 'b'],
+  ['shine','shone','shone','briller', 'P', 'The sun ___ (shine) all day yesterday.', 'b'],
+  ['shoot','shot','shot','tirer / tourner un film', 'PP', 'This film was ___ (shoot) in New York.', 'b'],
+  ['show','showed','shown','montrer', 'PP', 'Have you ___ (show) your drawing to your mum?', 'b'],
+  ['shut','shut','shut','fermer', 'P', 'Somebody ___ (shut) the door five minutes ago.', 'b'],
+  ['sing','sang','sung','chanter', 'P', 'We ___ (sing) Happy Birthday to Grandma last night.', 'b'],
+  ['sleep','slept','slept','dormir', 'P', 'I ___ (sleep) badly last night.', 'b'],
+  ['smell','smelt','smelt','sentir', 'P', 'The kitchen ___ (smell) of chocolate yesterday.', 'b'],
+  ['speak','spoke','spoken','parler', 'PP', 'Have you ___ (speak) to your teacher?', 'b'],
+  ['spend','spent','spent','dépenser / passer du temps', 'P', 'We ___ (spend) our holidays in Scotland last summer.', 'b'],
+  ['spread','spread','spread','étaler / répandre', 'P', 'This morning, she ___ (spread) butter on her toast.', 'b'],
+  ['stand','stood','stood','se tenir debout', 'PP', 'We have ___ (stand) in the queue for an hour!', 'b'],
+  ['steal','stole','stolen','voler (dérober)', 'PP', 'My bike was ___ (steal) last week.', 'b'],
+  ['swim','swam','swum','nager', 'PP', 'Have you ever ___ (swim) in the ocean?', 'b'],
+  ['sweep','swept','swept','balayer', 'P', 'He ___ (sweep) the floor after lunch.', 'b'],
+  ['take','took','taken','prendre', 'PP', 'Who has ___ (take) my pen?', 'b'],
+  ['throw','threw','thrown','jeter', 'P', 'He ___ (throw) the ball to his dog.', 'b'],
+  ['teach','taught','taught','enseigner', 'P', 'Mrs Smith ___ (teach) us English last year.', 'b'],
+  ['tear','tore','torn','déchirer', 'PP', 'Oops! I have ___ (tear) my jeans.', 'b'],
+  ['tell','told','told','raconter / dire', 'P', 'Grandpa ___ (tell) us a funny story yesterday.', 'b'],
+  ['think','thought','thought','penser', 'P', 'I ___ (think) about you yesterday.', 'b'],
+  ['understand','understood','understood','comprendre', 'PP', 'Have you ___ (understand) the lesson?', 'b'],
+  ['wake up','woke','woken','se réveiller', 'P', 'I ___ (wake) up at 6 this morning.', 'b'],
+  ['wear','wore','worn','porter (un vêtement)', 'PP', 'She has ___ (wear) her new dress only once.', 'b'],
+  ['win','won','won','gagner', 'P', 'Our team ___ (win) the match last Saturday.', 'b'],
+  ['write','wrote','written','écrire', 'PP', 'This book was ___ (write) by Roald Dahl.', 'b'],
 ];
 const PRON = {read: '/red/'};                                  // prononciation à signaler (prétérit et participe)
-const ALSO = {smell: {pret:['smelled'], pp:['smelled']}, light: {pret:['lighted'], pp:['lighted']}};   // aussi justes, acceptés à l'écrit
-const VERBS = DATA.map((d,k) => ({base:d[0], pret:d[1], pp:d[2], fr:d[3], need:d[4], sent:d[5], part: k < 21 ? 'a' : 'b', key:d[0].replace(' up','')}));
+const ALSO = {smell: {pret:['smelled'], pp:['smelled']}, light: {pret:['lighted'], pp:['lighted']}, burn: {pret:['burned'], pp:['burned']}, dream: {pret:['dreamed'], pp:['dreamed']}};   // aussi justes, acceptés à l'écrit
+const bare = b => b.replace(/\s*\(.*?\)/g,'').replace(/ up$/,'').trim();       // « get (into) » → get, « wake up » → wake
+const VERBS = DATA.map(d => ({base:d[0], pret:d[1], pp:d[2], fr:d[3], need:d[4], sent:d[5], part:d[6], key:bare(d[0])}));
 const FORM_NAME = {base:'base verbale', pret:'prétérit', pp:'participe passé'};
 
-const norm = s => String(s).toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').trim().replace(/^to /,'').replace(/ up$/,'');
+const norm = s => String(s).toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').trim().replace(/^to /,'').replace(/\s*\(.*?\)/g,'').replace(/ up$/,'').trim();
 const options = (v, f) => [...v[f].split('/').map(norm), ...((ALSO[v.key] || {})[f] || [])];
 const isRight = (v, f, s) => options(v, f).includes(norm(s));
 const first = (v, f) => v[f].split('/')[0].trim();
@@ -275,13 +334,13 @@ function loadVoice(){ try { const vs = speechSynthesis.getVoices(); VOICE = vs.f
 try { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; } catch(e){}
 function say(base){
   const v = VERBS.find(x => x.base === base); if (!v) return;
-  const txt = v.base === 'read' ? 'read, red, red' : `${v.base}, ${first(v,'pret')}, ${first(v,'pp')}`;
+  const txt = v.base === 'read' ? 'read, red, red' : v.base === 'be' ? 'be, was, were, been' : `${v.key}, ${first(v,'pret')}, ${first(v,'pp')}`;
   try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = 'en-GB'; if (VOICE) u.voice = VOICE; u.rate = .85; speechSynthesis.speak(u); } catch(e){}
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) say(b.dataset.say); });
 
 /* ---------- choix de la partie de la fiche (commun à tous les onglets) ---------- */
-const SETS = {all:['Toute la fiche', () => VERBS], a:['learn → send', () => VERBS.filter(v => v.part==='a')], b:['set → write', () => VERBS.filter(v => v.part==='b')]};
+const SETS = {all:['Toute la fiche', () => VERBS], new:['be → lead', () => VERBS.filter(v => v.part[0]==='n')], n1:['be → cut', () => VERBS.filter(v => v.part==='n1')], n2:['do → lead', () => VERBS.filter(v => v.part==='n2')], a:['learn → send', () => VERBS.filter(v => v.part==='a')], b:['set → write', () => VERBS.filter(v => v.part==='b')]};
 let SET = SETS[LS.get('lu_vi2_set')] ? LS.get('lu_vi2_set') : 'all';
 const pool = () => SETS[SET][1]();
 function setChips(){ return Object.entries(SETS).map(([k,[n,f]]) => `<button type="button" data-set="${k}" class="${k===SET?'on':''}">${n} (${f().length})</button>`).join(''); }
@@ -311,18 +370,19 @@ renderTable();
    FAUSSES RÉPONSES CRÉDIBLES
    ===================================================================== */
 function regular(base){
-  const b = base.replace(' up','');
+  const b = bare(base);
+  if (b === 'be') return 'beed';
   if (/e$/.test(b)) return b + 'd';
   if (/[^aeiou]y$/.test(b)) return b.slice(0,-1) + 'ied';
   if (/^[^aeiou]*[aeiou][^aeiouwxy]$/.test(b)) return b + b.slice(-1) + 'ed';     // put → putted, win → winned
   return b + 'ed';
 }
-function enForm(base){ const b = base.replace(' up',''); return /e$/.test(b) ? b + 'n' : b + 'en'; }
+function enForm(base){ const b = bare(base); return /e$/.test(b) ? b + 'n' : b + 'en'; }
 /* 4 propositions pour la forme f du verbe v : la bonne + 3 erreurs typiques */
 function formChoices(v, f){
   const good = first(v, f), others = VERBS.filter(x => x !== v);
-  const cand = f === 'pret' ? [first(v,'pp'), regular(v.base), v.base.replace(' up',''), enForm(v.base)]
-                            : [first(v,'pret') !== good ? first(v,'pret') : enForm(v.base), regular(v.base), v.base.replace(' up',''), enForm(v.base)];
+  const cand = v.key === 'be' ? (f === 'pret' ? ['been','is','beed'] : ['was','were','be']) : f === 'pret' ? [first(v,'pp'), regular(v.base), v.key, enForm(v.base)]
+                            : [first(v,'pret') !== good ? first(v,'pret') : enForm(v.base), regular(v.base), v.key, enForm(v.base)];
   const out = [];
   for (const c of [...cand, ...shuffle(others).map(o => first(o, f))]){
     if (out.length === 3) break;
@@ -363,8 +423,8 @@ function buildQuiz(){
   const kinds = shuffle(['meaning','meaning','en','en','pret','pret','pret','pret','pp','pp','pp','pp','sent','sent','sent','sent']);
   return vs.map((v,k) => ({meaning:qMeaning, en:qToEnglish, pret:x => qForm(x,'pret'), pp:x => qForm(x,'pp'), sent:qSentence}[kinds[k]])(v));
 }
-const PATTERN = {AAA:'A A A — les 3 formes s\'écrivent pareil', ABB:'A B B — prétérit = participe passé', ABC:'A B C — 3 formes différentes', ABA:'A B A — participe passé = base'};
-function patternOf(v){ const a = v.base.replace(' up',''), b = first(v,'pret'), c = first(v,'pp'); return a===b && b===c ? 'AAA' : b===c ? 'ABB' : a===c ? 'ABA' : 'ABC'; }
+const PATTERN = {AAA:'A A A — les 3 formes s\'écrivent pareil', ABB:'A B B — prétérit = participe passé', ABC:'A B C — 3 formes différentes', ABA:'A B A — participe passé = base', AAB:'A A B — prétérit = base'};
+function patternOf(v){ const a = v.key, b = first(v,'pret'), c = first(v,'pp'); return a===b && b===c ? 'AAA' : b===c ? 'ABB' : a===c ? 'ABA' : a===b ? 'AAB' : 'ABC'; }
 function buildFamilies(){
   // on s'assure d'avoir des verbes de chaque famille quand c'est possible
   const all = shuffle(pool()), out = [];
@@ -448,7 +508,7 @@ function setupWrite(){
         <li><b>Niveau 2</b> : on te donne le <b>français</b>, écris les <b>trois formes</b>.</li>
         <li>Touche <kbd>Entrée</kbd> pour passer à la case suivante, puis pour valider.</li>
         <li>Chaque forme juste rapporte 1 point. Attention à l'orthographe !</li>
-        <li>Quand la fiche donne deux formes (learnt / learned), les deux sont acceptées.</li></ul></div>
+        <li>Quand la fiche donne deux formes (was / were, learnt / learned, got / gotten), les deux sont acceptées.</li></ul></div>
       <p class="hint">Quels verbes ?</p><div class="sel">${setChips()}</div>
       <p class="hint">Niveau</p>
       <div class="sel" id="lvlSel"><button type="button" data-l="1" class="${lvl===1?'on':''}">Niveau 1 : base donnée</button><button type="button" data-l="2" class="${lvl===2?'on':''}">Niveau 2 : français donné</button></div>
@@ -583,7 +643,7 @@ const setups = {
     'Les questions changent à chaque partie : rejoue pour battre ton record.']),
   ecrire: setupWrite,
   familles: makeQcm('famillesBox', 'familles', 'Les familles de verbes', buildFamilies, [
-    'On classe les verbes selon leurs trois formes : <b>AAA</b> (put – put – put), <b>ABB</b>, <b>ABC</b> ou <b>ABA</b>.',
+    'On classe les verbes selon leurs trois formes : <b>AAA</b> (put – put – put), <b>ABB</b>, <b>ABC</b>, <b>ABA</b> ou <b>AAB</b> (beat – beat – beaten).',
     'Regarde bien l\'<b>orthographe</b> des trois formes, puis choisis la famille.',
     '12 verbes, 1 point par bonne réponse.']),
   chrono: setupChrono
