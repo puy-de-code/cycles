@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fractions : multiplier et diviser (4e)</title>
+<meta name="claude:search" content="Quiz interactif de mathématiques niveau 4e sur la multiplication et la division des fractions. Une leçon résumée, puis trois niveaux de 12 questions tirées au hasard : QCM et réponses à écrire, avec correction détaillée étape par étape. Exercices de révision sur l'inverse d'un nombre, la règle des signes et les fractions étagées.">
+<meta name="description" content="Multiplier des fractions, simplifier avant de calculer, l'inverse d'un nombre, diviser par une fraction et les fractions étagées : leçon et trois niveaux de quiz avec correction détaillée.">
+<meta name="themes" content="maths, fractions, multiplication, division, inverse, 4e">
+<style>
+  :root{
+    --bg:#f2f6fa; --card:#ffffff; --ink:#1d2733; --muted:#5a6878;
+    --primary:#2563a8; --primary-soft:#e3eefa; --accent:#e8833a; --accent-soft:#fdeede;
+    --ok:#2e9e5b; --ok-soft:#e3f6ea; --ko:#d14343; --ko-soft:#fbe5e5; --line:#d8e1ea;
+    --warn:#a86a00; --warn-soft:#fff6dc;
+    --l1:#2e9e5b; --l2:#e8833a; --l3:#c23b5a;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#111820; --card:#1a232d; --ink:#e8eef4; --muted:#a2b0be;
+      --primary:#79aef0; --primary-soft:#1b2d42; --accent:#f0a05f; --accent-soft:#3c2817;
+      --ok:#4cc37f; --ok-soft:#173826; --ko:#ff7b6b; --ko-soft:#42201c; --line:#2d3a47;
+      --warn:#f0b84a; --warn-soft:#3d2f12;
+      --l1:#4cc37f; --l2:#f0a05f; --l3:#f07a95;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+  header{background:#2563a8;color:#fff;padding:18px 16px 0}
+  .wrap{max-width:860px;margin:0 auto}
+  header a.back{color:#d8e7f8;text-decoration:none;font-size:15px}
+  h1{margin:6px 0 4px;font-size:26px}
+  .sub{margin:0 0 14px;color:#d8e7f8;font-size:16px}
+  .badge{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:600;margin-left:6px;vertical-align:middle}
+  nav{display:flex;gap:6px;flex-wrap:wrap}
+  nav button{border:0;background:rgba(255,255,255,.15);color:#fff;padding:10px 14px;border-radius:10px 10px 0 0;font-size:16px;cursor:pointer;font-weight:600}
+  nav button.on{background:var(--bg);color:var(--primary)}
+  main{padding:18px 16px 70px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  h2{margin:0 0 10px;font-size:21px;color:var(--primary)}
+  h3{margin:16px 0 6px;font-size:18px}
+  p{margin:6px 0}
+  ul{margin:6px 0;padding-left:22px} li{margin:4px 0}
+  .hint{color:var(--muted);font-size:15px}
+  .tip{background:var(--warn-soft);border-left:5px solid #f0c400;padding:10px 14px;border-radius:8px;margin-top:12px}
+  .rule{background:var(--primary-soft);border-radius:12px;padding:12px 16px;margin:10px 0;font-weight:600}
+  .ex{margin:8px 0;padding-left:4px;line-height:2.6}
+  .signs{display:grid;grid-template-columns:repeat(3,auto);gap:6px 14px;justify-content:start;font-weight:700;margin:6px 0}
+
+  /* Fractions */
+  .f{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2}
+  .f>span{padding:0 4px;white-space:nowrap}
+  .f>span:first-child{border-bottom:2px solid currentColor;padding-bottom:2px}
+  .f>span:last-child{padding-top:2px}
+  .f .f{font-size:.82em}
+  .f.main>span:first-child{border-bottom-width:3px}
+  .sg{margin-right:1px}
+  s{text-decoration-color:var(--ko);text-decoration-thickness:2px}
+
+  /* Niveaux */
+  .levels{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .lvcard{border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+  .lvcard h3{margin:0 0 4px}
+  .lvcard .best{font-size:15px;color:var(--muted);margin:6px 0 10px}
+  .lv1{border-top:6px solid var(--l1)} .lv2{border-top:6px solid var(--l2)} .lv3{border-top:6px solid var(--l3)}
+  .stars{color:#f0b400;letter-spacing:2px}
+
+  /* Questions */
+  .q-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:15px;margin-bottom:6px}
+  .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:16px}
+  .bar>i{display:block;height:100%;background:var(--primary);width:0;transition:width .3s}
+  .kind{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--primary);background:var(--primary-soft);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+  .prompt{font-size:19px;font-weight:600;margin:4px 0 10px;line-height:2}
+  .expr{font-size:27px;font-weight:700;background:var(--primary-soft);border-radius:12px;padding:14px 12px;margin:0 0 14px;text-align:center;overflow-x:auto;white-space:nowrap;line-height:1.3}
+  .choices{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+  .choice{text-align:center;font:600 21px system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 10px;cursor:pointer;line-height:1.3}
+  .choices.long{grid-template-columns:1fr} .choices.long .choice{text-align:left;font-weight:500;font-size:17px;line-height:2}
+  .choice:hover:not(:disabled){border-color:var(--primary)}
+  .choice:disabled{cursor:default}
+  .choice.good{border-color:var(--ok);background:var(--ok-soft)}
+  .choice.bad{border-color:var(--ko);background:var(--ko-soft)}
+  .ans{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+  .sign{width:54px;height:54px;border-radius:12px;border:3px solid var(--line);background:var(--card);color:var(--ink);font:800 28px system-ui,sans-serif;cursor:pointer}
+  .sign.neg{border-color:var(--ko);color:var(--ko)}
+  .fin{display:inline-flex;flex-direction:column;gap:6px;align-items:center}
+  .fin input{width:110px;font-size:24px;padding:6px 8px;border:3px solid var(--line);border-radius:12px;font-weight:700;text-align:center;background:var(--card);color:var(--ink)}
+  .fin input:focus{outline:none;border-color:var(--primary)}
+  .fin i{display:block;width:120px;height:3px;background:var(--ink);border-radius:2px}
+  .fin.good input{border-color:var(--ok);background:var(--ok-soft)}
+  .fin.bad input{border-color:var(--ko);background:var(--ko-soft)}
+  .fin.warn input{border-color:var(--warn);background:var(--warn-soft)}
+  .fb{margin-top:14px;padding:12px 14px;border-radius:10px;display:none}
+  .fb.ok{display:block;background:var(--ok-soft);border-left:5px solid var(--ok)}
+  .fb.ko{display:block;background:var(--ko-soft);border-left:5px solid var(--ko)}
+  .fb.warn{display:block;background:var(--warn-soft);border-left:5px solid var(--warn)}
+  .steps{margin-top:8px;line-height:2.6;padding-bottom:4px}
+  .steps .note{line-height:1.5;display:block;font-size:16px;color:var(--muted);margin:2px 0}
+  .btn{border:0;background:var(--primary);color:#fff;font-size:17px;font-weight:600;padding:11px 18px;border-radius:10px;cursor:pointer}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .btn{color:#111820} }
+  .btn.alt{background:var(--card);color:var(--primary);border:2px solid var(--primary)}
+  .btn:disabled{opacity:.5;cursor:default}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .center{justify-content:center}
+  .score{font-size:44px;font-weight:800;color:var(--primary);margin:6px 0}
+  .review{padding-left:20px} .review li{margin-bottom:8px;line-height:2.4}
+  .hide{display:none!important}
+  @media (max-width:600px){body{font-size:17px}.prompt{font-size:17px}.expr{font-size:23px;padding:12px 6px}
+    .card{padding:16px 12px}.choice{font-size:19px}nav button{padding:9px 10px;font-size:15px}
+    .fin input{width:96px;font-size:22px}.fin i{width:104px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="back" href="index.html">← Tous les quiz</a>
+    <h1>Fractions : multiplier et diviser <span class="badge">4e</span></h1>
+    <p class="sub">Produit, inverse, quotient et fractions étagées — trois niveaux</p>
+    <nav id="tabs">
+      <button data-tab="lecon" class="on">📘 Leçon</button>
+      <button data-tab="n1">🟢 Niveau 1</button>
+      <button data-tab="n2">🟠 Niveau 2</button>
+      <button data-tab="n3">🔴 Niveau 3</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ===================== LEÇON ===================== -->
+  <section id="lecon">
+    <div class="card">
+      <h2>Choisis ton niveau</h2>
+      <p class="hint">12 questions par niveau, tirées au hasard : tu peux rejouer, ce ne sera jamais tout à fait la même partie.</p>
+      <div class="levels">
+        <div class="lvcard lv1"><h3>🟢 Niveau 1 — Échauffement</h3><p class="hint">Fractions positives : multiplier, trouver l'inverse, diviser.</p><p class="best" data-best="1"></p><button class="btn" data-go="n1">Jouer</button></div>
+        <div class="lvcard lv2"><h3>🟠 Niveau 2 — Entraînement</h3><p class="hint">Avec des nombres négatifs et en simplifiant avant de calculer.</p><p class="best" data-best="2"></p><button class="btn" data-go="n2">Jouer</button></div>
+        <div class="lvcard lv3"><h3>🔴 Niveau 3 — Expert</h3><p class="hint">Trois facteurs, fractions étagées, problèmes et erreurs à repérer.</p><p class="best" data-best="3"></p><button class="btn" data-go="n3">Jouer</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>1. Multiplier des fractions</h2>
+      <p class="rule">On multiplie les numérateurs entre eux et les dénominateurs entre eux, en respectant la règle des signes.</p>
+      <p class="ex m">{a|b} × {c|d} = {a × c|b × d} &nbsp;&nbsp;<span class="hint">(b ≠ 0 et d ≠ 0)</span></p>
+      <p class="ex m">{3|4} × {5|7} = {3 × 5|4 × 7} = {15|28}</p>
+      <h3>La règle des signes</h3>
+      <div class="signs"><span>(+) × (+) = +</span><span>(−) × (−) = +</span><span>(+) × (−) = −</span></div>
+      <p>Astuce : on compte les signes « − ». Un nombre <b>pair</b> de signes « − » donne un résultat <b>positif</b>, un nombre <b>impair</b> donne un résultat <b>négatif</b>.</p>
+      <p class="ex m">{−2|9} × {5|−11} = {−2 × 5|9 × (−11)} = {−10|−99} = {10|99}</p>
+      <p class="tip">💡 Pour multiplier un nombre entier par une fraction, on multiplie seulement le numérateur : <span class="m">3 × {2|7} = {6|7}</span></p>
+    </div>
+
+    <div class="card">
+      <h2>2. Simplifier avant de calculer</h2>
+      <p class="rule">Avant d'effectuer les produits, on cherche ce qui se simplifie : on décompose et on barre les facteurs communs au numérateur et au dénominateur.</p>
+      <p class="ex m">{6|7} × {14|18} = {6 × 14|7 × 18} = {<s>6</s> × <s>7</s> × 2|<s>7</s> × 3 × <s>6</s>} = {2|3}</p>
+      <p class="ex m">{−46|17} × {17|−5} × {−3|46} = {−<s>46</s> × <s>17</s> × (−3)|<s>17</s> × (−5) × <s>46</s>} = −{3|5}</p>
+      <p class="hint">Les nombres restent petits, et le résultat est directement irréductible. Dans le quiz, donne toujours le résultat <b>simplifié au maximum</b>.</p>
+    </div>
+
+    <div class="card">
+      <h2>3. L'inverse d'un nombre</h2>
+      <p class="rule">L'inverse d'un nombre a non nul est le nombre qui, multiplié par a, donne 1. On le note <span class="m">{1|a}</span>.</p>
+      <ul>
+        <li class="m">L'inverse de 2 est {1|2} car 2 × {1|2} = 1.</li>
+        <li class="m">L'inverse de {1|4} est 4 car {1|4} × 4 = 1.</li>
+        <li class="m">L'inverse de −7 est −{1|7} car −7 × (−{1|7}) = 1.</li>
+        <li class="m">L'inverse de {−2|7} est {−7|2} car {−2|7} × {−7|2} = 1.</li>
+      </ul>
+      <p class="tip">💡 Pour inverser une fraction, on la « retourne » : <span class="m">{a|b}</span> devient <span class="m">{b|a}</span>. Le <b>signe ne change pas</b> (ne confonds pas avec l'opposé !).</p>
+      <p><b>Attention :</b> 0 n'a pas d'inverse, car aucun nombre multiplié par 0 ne donne 1.</p>
+    </div>
+
+    <div class="card">
+      <h2>4. Diviser par une fraction</h2>
+      <p class="rule">Diviser par un nombre revient à multiplier par son inverse.</p>
+      <p class="ex m">{a|b} ÷ {c|d} = {a|b} × {d|c} &nbsp;&nbsp;<span class="hint">(a, b, c, d non nuls)</span></p>
+      <p class="ex m">{5|8} ÷ {3|7} = {5|8} × {7|3} = {35|24}</p>
+      <p class="ex m">{5|8} ÷ (−7) = {5|8} × {1|(−7)} = −{5|56}</p>
+      <p class="tip">⚠️ On garde la <b>première</b> fraction telle quelle et on inverse <b>seulement celle par laquelle on divise</b>.</p>
+    </div>
+
+    <div class="card">
+      <h2>5. Les fractions étagées</h2>
+      <p class="rule">La barre de fraction principale est la plus grande, à la hauteur du signe « = ». C'est elle qui indique la division.</p>
+      <p class="ex m">A = {!{3|5}|8} = {3|5} ÷ 8 = {3|5} × {1|8} = {3|40}</p>
+      <p class="ex m">B = {!3|{5|8}} = 3 ÷ {5|8} = 3 × {8|5} = {24|5}</p>
+      <p class="ex m">C = {!{−7|12}|{4|1}} = {−7|12} × {1|4} = {−7|48}</p>
+      <p class="hint">A et B s'écrivent avec les mêmes nombres, mais ils ne sont pas égaux : tout dépend de la place de la barre principale.</p>
+    </div>
+  </section>
+
+  <!-- ===================== NIVEAUX ===================== -->
+  <section id="n1" class="hide"><div class="card" id="box1"></div></section>
+  <section id="n2" class="hide"><div class="card" id="box2"></div></section>
+  <section id="n3" class="hide"><div class="card" id="box3"></div></section>
+</main>
+
+<script src="levelup.js" data-quiz="fractions-4e"></script>
+<script>
+/* ====================================================================
+   Outils
+   ==================================================================== */
+const QUIZ_ID = 'fractions-4e';
+const LU = window.LevelUp || {reset(){}, err(){}, save(){}};
+const LS = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+};
+const bestKey = k => `quizBest_${QUIZ_ID}_${k}`;
+const getBest = k => parseInt(LS.get(bestKey(k))) || 0;
+const setBest = (k,v) => LS.set(bestKey(k), v);
+
+const R = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const gcd = (a,b) => { a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a || 1; };
+const lcm = (a,b) => Math.abs(a*b)/gcd(a,b);
+const coprime = (...xs) => xs.every(([a,b]) => gcd(a,b) === 1);
+const sgn = () => Math.random() < .5 ? -1 : 1;
+
+// fraction réduite, dénominateur positif
+function Q(n,d){ if (d<0){ n=-n; d=-d; } const g=gcd(n,d); return {n:n/g, d:d/g}; }
+const mulQ = (x,y) => Q(x.n*y.n, x.d*y.d);
+const eqQ = (x,y) => x.n*y.d === y.n*x.d;
+
+/* Mini-syntaxe : {a|b} = fraction, {!a|b} = fraction principale (barre épaisse), imbricable.
+   num(n) écrit le signe moins typographique. */
+const M = '−';
+const num = n => n < 0 ? M + Math.abs(n) : String(n);
+const par = n => n < 0 ? `(${num(n)})` : num(n);
+const rs = (n,d) => `{${num(n)}|${num(d)}}`;                       // écriture brute
+const vs = q => q.d === 1 ? num(q.n) : (q.n<0 ? M : '') + `{${Math.abs(q.n)}|${q.d}}`;  // valeur réduite
+function H(s){ let p; do { p=s; s=s.replace(/\{(!?)([^{}|]*)\|([^{}|]*)\}/g, (m,b,a,c) => `<span class="f${b?' main':''}"><span>${a}</span><span>${c}</span></span>`); } while (s!==p); return s; }
+function plain(s){
+  let p; const w = x => /[ \/]/.test(x.trim()) ? '('+x.trim()+')' : x.trim();
+  do { p=s; s=s.replace(/\{!?([^{}|]*)\|([^{}|]*)\}/g, (m,a,b) => w(a)+'/'+w(b)); } while (s!==p);
+  return s.replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+}
+const signNote = negs => negs === 0 ? '' :
+  `<span class="note">Signe : ${negs} signe${negs>1?'s':''} « − » → nombre ${negs%2 ? 'impair' : 'pair'} → résultat <b>${negs%2 ? 'négatif' : 'positif'}</b>.</span>`;
+const countNeg = arr => arr.filter(x => x < 0).length;
+
+// étapes d'un produit de fractions écrites brutes [[n,d],...]
+function mulTail(fs){
+  const top = fs.map(f => par(f[0])).join(' × '), bot = fs.map(f => par(f[1])).join(' × ');
+  const N = fs.reduce((a,f)=>a*f[0],1), D = fs.reduce((a,f)=>a*f[1],1);
+  const r = Q(N,D);
+  let s = `{${top}|${bot}} = ${rs(N,D)}`;
+  if (r.n !== N || r.d !== D) s += ` = ${vs(r)}`;
+  return s;
+}
+const mulSteps = fs => fs.map(f => rs(f[0],f[1])).join(' × ') + ' = ' + mulTail(fs);
+
+/* ====================================================================
+   Générateurs de questions
+   q = {kind, prompt, expr, type:'frac'|'qcm', ans, choices, good, steps, invOf}
+   ==================================================================== */
+function coprimeFrac(minN, maxN, minD, maxD){
+  let a,b; do { a=R(minN,maxN); b=R(minD,maxD); } while (gcd(a,b)!==1 || a===b);
+  return [a,b];
+}
+function qcm(kind, prompt, expr, good, bads, steps, long){
+  // élimine les doublons de valeur affichée
+  const seen = new Set([good]); const others = [];
+  bads.forEach(b => { if (!seen.has(b)) { seen.add(b); others.push(b); } });
+  const choices = shuffle([good, ...others.slice(0,3)]);
+  return {kind, prompt, expr, type:'qcm', choices, good:choices.indexOf(good), steps, long:!!long};
+}
+
+/* ---------- Niveau 1 ---------- */
+function n1_mul(){
+  let a,b,c,d;
+  do { [a,b]=coprimeFrac(1,7,2,9); [c,d]=coprimeFrac(1,7,2,9); } while (!coprime([a,d],[c,b]) || a*c>60 || b*d>81);
+  return {kind:'Multiplier', prompt:'Calcule et donne le résultat simplifié :', expr:`${rs(a,b)} × ${rs(c,d)}`,
+    type:'frac', ans:Q(a*c,b*d), steps:mulSteps([[a,b],[c,d]])};
+}
+function n1_intmul(){
+  let n,c,d; do { n=R(2,6); [c,d]=coprimeFrac(1,5,3,11); } while (gcd(n,d)!==1 || n*c>40);
+  return {kind:'Entier × fraction', prompt:'Calcule :', expr:`${n} × ${rs(c,d)}`, type:'frac', ans:Q(n*c,d),
+    steps:`${n} × ${rs(c,d)} = {${n} × ${c}|${d}} = ${vs(Q(n*c,d))}<span class="note">On multiplie seulement le numérateur par ${n}.</span>`};
+}
+function n1_inv(){
+  const t = R(0,2); let x, good, bads, why;
+  if (t===0){ const k=R(2,9); x=String(k); good=`{1|${k}}`; bads=[`${M}${k}`, `${M}{1|${k}}`, String(k)];
+    why=`${k} × {1|${k}} = 1`; }
+  else if (t===1){ const k=R(2,12); x=`{1|${k}}`; good=String(k); bads=[`${M}{1|${k}}`, `${M}${k}`, `{1|${k*2}}`];
+    why=`{1|${k}} × ${k} = 1`; }
+  else { const [a,b]=coprimeFrac(2,9,2,9); x=rs(a,b); good=rs(b,a); bads=[`${M}${rs(a,b)}`, `${M}${rs(b,a)}`, rs(a,b)];
+    why=`${rs(a,b)} × ${rs(b,a)} = {${a*b}|${a*b}} = 1`; }
+  return qcm('Inverse', `Quel est l'inverse de ${x} ?`, '', good, bads, `${why}<span class="note">Le produit d'un nombre par son inverse est égal à 1.</span>`);
+}
+function n1_div(){
+  let a,b,c,d;
+  do { [a,b]=coprimeFrac(1,7,2,9); [c,d]=coprimeFrac(1,7,2,9); } while (!coprime([a,c],[b,d]) || a*d>60 || b*c>81 || (a===c&&b===d));
+  return {kind:'Diviser', prompt:'Calcule et donne le résultat simplifié :', expr:`${rs(a,b)} ÷ ${rs(c,d)}`,
+    type:'frac', ans:Q(a*d,b*c), invOf:Q(b*c,a*d),
+    steps:`${rs(a,b)} ÷ ${rs(c,d)} = ${rs(a,b)} × ${rs(d,c)} = ${mulTail([[a,b],[d,c]])}<span class="note">Diviser par ${rs(c,d)}, c'est multiplier par son inverse ${rs(d,c)}.</span>`};
+}
+function n1_divqcm(){
+  const [c,d]=coprimeFrac(1,9,2,9);
+  return qcm('Diviser', `Diviser par ${rs(c,d)}, c'est multiplier par…`, '', rs(d,c), [rs(c,d), `${M}${rs(c,d)}`, `${M}${rs(d,c)}`],
+    `Diviser par un nombre revient à multiplier par son <b>inverse</b> : l'inverse de ${rs(c,d)} est ${rs(d,c)}.`);
+}
+function n1_mulqcm(){
+  let a,b,c,d;
+  do { [a,b]=coprimeFrac(1,6,2,9); [c,d]=coprimeFrac(1,6,2,9); } while (!coprime([a,d],[c,b]) || a*c===a*d || b+d===b*d);
+  const good = vs(Q(a*c,b*d));
+  return qcm('Multiplier', 'Quel est le bon résultat ?', `${rs(a,b)} × ${rs(c,d)}`, good,
+    [vs(Q(a+c,b+d)), vs(Q(a*d,b*c)), vs(Q(a*c,b+d)), vs(Q(a*d+b*c,b*d))], mulSteps([[a,b],[c,d]]));
+}
+function n1_divqcm2(){
+  let a,b,c,d;
+  do { [a,b]=coprimeFrac(1,6,2,9); [c,d]=coprimeFrac(1,6,2,9); } while (!coprime([a,c],[b,d]) || a*d===a*c || (a===c&&b===d));
+  const good = vs(Q(a*d,b*c));
+  return qcm('Diviser', 'Quel est le bon résultat ?', `${rs(a,b)} ÷ ${rs(c,d)}`, good,
+    [vs(Q(a*c,b*d)), vs(Q(b*c,a*d)), vs(Q(b*d,a*c))],
+    `${rs(a,b)} ÷ ${rs(c,d)} = ${rs(a,b)} × ${rs(d,c)} = ${mulTail([[a,b],[d,c]])}`);
+}
+const N1_CONCEPTS = [
+  () => qcm('Inverse', 'Quel nombre n\'a pas d\'inverse ?', '', '0', ['1', `${M}1`, '{1|2}'],
+    'Aucun nombre multiplié par 0 ne donne 1 : <b>0 n\'a pas d\'inverse</b>.'),
+  () => qcm('Inverse', 'Le produit d\'un nombre par son inverse est toujours égal à…', '', '1', ['0', `${M}1`, 'le nombre lui-même'],
+    'C\'est la définition : a × {1|a} = 1.'),
+  () => qcm('Inverse', 'Quel est l\'inverse de 1 ?', '', '1', ['0', `${M}1`, '1 n\'a pas d\'inverse'],
+    '1 × 1 = 1, donc 1 est son propre inverse.'),
+  () => qcm('Multiplier', 'Pour multiplier deux fractions…', '',
+    'on multiplie les numérateurs entre eux et les dénominateurs entre eux',
+    ['on les met d\'abord au même dénominateur', 'on multiplie « en croix »', 'on additionne les numérateurs et les dénominateurs'],
+    'Pas besoin de même dénominateur pour multiplier : {a|b} × {c|d} = {a × c|b × d}.', true),
+  () => qcm('Diviser', 'Pour calculer {2|3} ÷ {5|4}, on calcule…', '', '{2|3} × {4|5}', ['{3|2} × {5|4}', '{3|2} × {4|5}', '{2|3} × {5|4}'],
+    'On garde la première fraction et on multiplie par l\'inverse de la seconde.')
+];
+function buildL1(){
+  const concepts = shuffle(N1_CONCEPTS).slice(0,2).map(f => f());
+  return shuffle([n1_mul(), n1_mul(), n1_mul(), n1_intmul(), n1_inv(), n1_inv(), n1_div(), n1_div(), n1_divqcm(), pick([n1_mulqcm, n1_divqcm2])(), ...concepts]);
+}
+
+/* ---------- Niveau 2 ---------- */
+function signedPair(a,b){ // place un signe moins au numérateur ou au dénominateur (ou nulle part)
+  const t = R(0,3); return t===0 ? [-a,b] : t===1 ? [a,-b] : t===2 ? [-a,-b] : [a,b];
+}
+function n2_signmul(){
+  let a,b,c,d;
+  do { [a,b]=coprimeFrac(1,8,2,11); [c,d]=coprimeFrac(1,8,2,11); } while (!coprime([a,d],[c,b]) || a*c>70 || b*d>99);
+  let f1=signedPair(a,b), f2=signedPair(c,d);
+  if (countNeg([...f1,...f2])===0) f1=[-a,b];
+  const negs = countNeg([...f1,...f2]);
+  return {kind:'Signes', prompt:'Calcule et donne le résultat simplifié :', expr:`${rs(...f1)} × ${rs(...f2)}`,
+    type:'frac', ans:Q(f1[0]*f2[0], f1[1]*f2[1]), steps:mulSteps([f1,f2]) + signNote(negs)};
+}
+function n2_simplify(){
+  // a/b × c/d = (p1·k)/(q1·m) × (p2·m)/(q2·k)
+  let p1,p2,q1,q2,k,m;
+  do { p1=R(1,4); p2=R(1,4); q1=R(1,5); q2=R(1,5); k=R(2,9); m=R(2,9); }
+  while (k===m || gcd(p1*p2,q1*q2)!==1 || q1*q2<2 || p1*k>60 || q1*m>60 || p2*m>60 || q2*k>60 || p1*k===q1*m || p2*m===q2*k);
+  const s1 = Math.random()<.6 ? sgn() : 1, s2 = Math.random()<.6 ? sgn() : 1;
+  const a=s1*p1*k, b=q1*m, c=p2*m, d=s2*q2*k;
+  const negs = countNeg([a,d]);
+  const top = `${s1<0?M:''}${p1>1?p1+' × ':''}<s>${k}</s> × ${p2>1?p2+' × ':''}<s>${m}</s>`;
+  const bot = `${q1>1?q1+' × ':''}<s>${m}</s> × ${s2<0?'('+M:''}${q2>1?q2+' × ':''}<s>${k}</s>${s2<0?')':''}`;
+  const ans = Q(a*c,b*d);
+  return {kind:'Simplifier avant', prompt:'Simplifie avant de calculer, puis donne le résultat :', expr:`${rs(a,b)} × ${rs(c,d)}`,
+    type:'frac', ans,
+    steps:`${rs(a,b)} × ${rs(c,d)} = {${par(a)} × ${par(c)}|${par(b)} × ${par(d)}} = {${top}|${bot}} = ${vs(ans)}<span class="note">On décompose pour faire apparaître les facteurs communs ${k} et ${m}, puis on les barre.</span>` + signNote(negs)};
+}
+function n2_invneg(){
+  const [a,b]=coprimeFrac(1,9,2,9);
+  return qcm('Inverse', `Quel est l'inverse de ${M}${rs(a,b)} ?`, '', `${M}${rs(b,a)}`, [rs(b,a), rs(a,b), `${M}${rs(a,b)}`],
+    `${M}${rs(a,b)} × (${M}${rs(b,a)}) = {${a*b}|${a*b}} = 1<span class="note">L'inverse garde le même signe. ${rs(b,a)} serait faux : le produit vaudrait −1.</span>`);
+}
+function n2_invint(){
+  const k = R(2,15);
+  return {kind:'Inverse', prompt:`Écris l'inverse de ${M}${k} :`, expr:'', type:'frac', ans:Q(-1,k),
+    steps:`${M}${k} × (${M}{1|${k}}) = 1, donc l'inverse de ${M}${k} est ${M}{1|${k}}.<span class="note">Attention à ne pas confondre avec l'opposé (${k}).</span>`};
+}
+function n2_divint(){
+  let a,b,n; do { [a,b]=coprimeFrac(1,9,2,9); n=R(2,9); } while (b*n>81 || a===n);
+  const t = R(0,3), f = [t===1||t===3 ? -a : a, b], nn = t>=2 ? -n : n;
+  const ans = Q(f[0], f[1]*nn);
+  return {kind:'Diviser par un entier', prompt:'Calcule et donne le résultat simplifié :', expr:`${rs(...f)} ÷ ${par(nn)}`,
+    type:'frac', ans, invOf:Q(f[1]*nn, f[0]),
+    steps:`${rs(...f)} ÷ ${par(nn)} = ${rs(...f)} × {1|${par(nn)}} = ${mulTail([f,[1,nn]])}<span class="note">L'inverse de ${num(nn)} est ${nn<0?M:''}{1|${Math.abs(nn)}}.</span>` + signNote(countNeg([f[0],nn]))};
+}
+function n2_intdiv(){
+  let n,c,d; do { n=R(2,9); [c,d]=coprimeFrac(1,9,2,9); } while (n*d>81 || n===c);
+  const s = sgn(), nn = s*n;
+  const ans = Q(nn*d, c);
+  return {kind:'Entier ÷ fraction', prompt:'Calcule et donne le résultat simplifié :', expr:`${num(nn)} ÷ ${rs(c,d)}`,
+    type:'frac', ans, invOf:Q(c, nn*d),
+    steps:`${num(nn)} ÷ ${rs(c,d)} = ${num(nn)} × ${rs(d,c)} = {${num(nn)} × ${d}|${c}} = ${rs(nn*d,c)}${(gcd(nn*d,c)>1)?' = '+vs(ans):''}`};
+}
+function n2_divsign(){
+  // a/b ÷ c/d avec une simplification possible
+  let p1,p2,q1,q2,k;
+  do { p1=R(1,5); p2=R(1,5); q1=R(1,6); q2=R(1,6); k=R(2,8); }
+  while (gcd(p1*p2,q1*q2)!==1 || q1<2 || p2<2 || p1*k>50 || q2*k>50 || p1*k===q1);
+  // a/b ÷ c/d = a/b × d/c avec a=p1·k, b=q1, d=p2, c=q2·k
+  let f1=[p1*k,q1], f2=[q2*k,p2];
+  if (gcd(...f1)!==1 || gcd(...f2)!==1) return n2_divsign();
+  f1 = signedPair(...f1); f2 = signedPair(...f2);
+  if (countNeg([...f1,...f2])===0) f2=[-f2[0], f2[1]];
+  const ans = Q(f1[0]*f2[1], f1[1]*f2[0]);
+  return {kind:'Diviser', prompt:'Calcule et donne le résultat simplifié :', expr:`${rs(...f1)} ÷ ${rs(...f2)}`,
+    type:'frac', ans, invOf:Q(f1[1]*f2[0], f1[0]*f2[1]),
+    steps:`${rs(...f1)} ÷ ${rs(...f2)} = ${rs(...f1)} × ${rs(f2[1],f2[0])} = ${mulTail([f1,[f2[1],f2[0]]])}<span class="note">On multiplie par l'inverse de ${rs(...f2)}, puis on simplifie par ${k}.</span>` + signNote(countNeg([...f1,...f2]))};
+}
+function n2_signqcm(){
+  const fs = [0,1,2].map(() => { const [a,b]=coprimeFrac(1,9,2,9); return signedPair(a,b); });
+  const negs = countNeg(fs.flat());
+  return qcm('Signe', 'Sans calculer : quel est le signe du résultat ?', fs.map(f=>rs(...f)).join(' × '),
+    negs%2 ? 'négatif' : 'positif', [negs%2 ? 'positif' : 'négatif', 'on ne peut pas savoir'],
+    `On compte les signes « − » : il y en a ${negs}.${signNote(negs)}`);
+}
+function n2_invtf(){
+  const [a,b]=coprimeFrac(1,9,2,9); const t=R(0,3);
+  const pairs = [[rs(a,b), rs(b,a), true], [`${M}${rs(a,b)}`, `${M}${rs(b,a)}`, true], [rs(a,b), `${M}${rs(b,a)}`, false], [rs(a,b), `${M}${rs(a,b)}`, false]];
+  const [x,y,ok] = pairs[t];
+  const prod = t===0 || t===1 ? '1' : t===2 ? `${M}1` : `${M}{${a*a}|${b*b}}`;
+  return qcm('Inverse', `Vrai ou faux : ${x} et ${y} sont inverses l'un de l'autre.`, '', ok ? 'Vrai' : 'Faux', [ok ? 'Faux' : 'Vrai'],
+    `${x} × ${t===0?y:'('+y+')'} = ${prod}.<span class="note">${ok ? 'Le produit vaut 1 : ce sont bien des inverses.' : t===3 ? 'Ce sont des nombres <b>opposés</b>, pas des inverses.' : 'Le produit vaut −1, pas 1 : l\'inverse garde le même signe.'}</span>`);
+}
+function buildL2(){
+  return shuffle([n2_signmul(), n2_signmul(), n2_simplify(), n2_simplify(), n2_invneg(), n2_invint(), n2_divint(), n2_intdiv(), n2_divsign(), n2_divsign(), n2_signqcm(), n2_invtf()]);
+}
+
+/* ---------- Niveau 3 ---------- */
+function n3_triple(){
+  // (p·k)/m × m/(q·n) × n/k = p/q, dans le désordre, avec des signes
+  let p,q,k,m,n;
+  do { p=R(1,5); q=R(2,7); k=R(2,13); m=R(3,19); n=R(2,9); }
+  while (gcd(p,q)!==1 || new Set([k,m,n]).size<3 || [k,m,n].includes(p) || [k,m,n].includes(q) || p*k>60 || q*n>60 || gcd(p*k,m)!==1 || gcd(m,q*n)!==1 || gcd(n,k)!==1);
+  const base = [
+    {n:p*k, d:m,   nt:`${p>1?p+' × ':''}<s>${k}</s>`, dt:`<s>${m}</s>`},
+    {n:m,   d:q*n, nt:`<s>${m}</s>`, dt:`${q} × <s>${n}</s>`},
+    {n:n,   d:k,   nt:`<s>${n}</s>`, dt:`<s>${k}</s>`}];
+  let fs = base.map(o => { if (Math.random()<.5){ const [a,b]=signedPair(o.n,o.d); return {...o, n:a, d:b}; } return o; });
+  if (fs.every(o => o.n>0 && o.d>0)) fs[0] = {...fs[0], n:-fs[0].n};
+  fs = shuffle(fs);
+  const negs = countNeg(fs.flatMap(o => [o.n,o.d]));
+  const ans = Q(fs.reduce((a,o)=>a*o.n,1), fs.reduce((a,o)=>a*o.d,1));
+  const w = (v,t) => v<0 ? `(${M}${t})` : t;
+  const expr = fs.map(o=>rs(o.n,o.d)).join(' × ');
+  return {kind:'Trois facteurs', prompt:'Simplifie avant de calculer, puis donne le résultat :', expr,
+    type:'frac', ans,
+    steps:`${expr} = {${fs.map(o=>w(o.n,o.nt)).join(' × ')}|${fs.map(o=>w(o.d,o.dt)).join(' × ')}} = ${vs(ans)}<span class="note">On décompose pour faire apparaître ${k}, ${m} et ${n} en haut et en bas, puis on les barre.</span>` + signNote(negs)};
+}
+function n3_etage(){
+  const t = R(0,2);
+  if (t===0){ let a,b,n; do { [a,b]=coprimeFrac(1,9,2,9); n=R(2,9); } while (b*n>90 || a===n);
+    const ans=Q(a,b*n);
+    return {kind:'Fraction étagée', prompt:'Calcule A (attention à la barre principale) :', expr:`A = {!${rs(a,b)}|${n}}`, type:'frac', ans, invOf:Q(a*n,b),
+      steps:`A = ${rs(a,b)} ÷ ${n} = ${rs(a,b)} × {1|${n}} = ${mulTail([[a,b],[1,n]])}`};
+  }
+  if (t===1){ let a,b,n; do { [a,b]=coprimeFrac(1,9,2,9); n=R(2,9); } while (n*b>90 || n===a);
+    const ans=Q(n*b,a);
+    return {kind:'Fraction étagée', prompt:'Calcule B (attention à la barre principale) :', expr:`B = {!${n}|${rs(a,b)}}`, type:'frac', ans, invOf:Q(a,n*b),
+      steps:`B = ${n} ÷ ${rs(a,b)} = ${n} × ${rs(b,a)} = {${n} × ${b}|${a}} = ${rs(n*b,a)}${gcd(n*b,a)>1?' = '+vs(ans):''}`};
+  }
+  let a,b,c,d; do { [a,b]=coprimeFrac(1,9,2,9); [c,d]=coprimeFrac(1,9,2,9); } while (a*d>90 || b*c>90 || (a===c&&b===d));
+  const f1=signedPair(a,b);
+  const ans=Q(f1[0]*d, f1[1]*c);
+  return {kind:'Fraction étagée', prompt:'Calcule C :', expr:`C = {!${rs(...f1)}|${rs(c,d)}}`, type:'frac', ans, invOf:Q(f1[1]*c, f1[0]*d),
+    steps:`C = ${rs(...f1)} ÷ ${rs(c,d)} = ${rs(...f1)} × ${rs(d,c)} = ${mulTail([f1,[d,c]])}` + signNote(countNeg(f1))};
+}
+function n3_barqcm(){
+  let a,b,n; do { [a,b]=coprimeFrac(1,7,2,9); n=R(2,9); } while (a===n || b===n);
+  const top = Math.random()<.5;
+  const expr = top ? `{!${rs(a,b)}|${n}}` : `{!${a}|{${b}|${n}}}`;
+  const good = top ? vs(Q(a,b*n)) : vs(Q(a*n,b));
+  const other = top ? vs(Q(a*n,b)) : vs(Q(a,b*n));
+  return qcm('Barre principale', 'Combien vaut cette fraction étagée ?', expr, good, [other, vs(Q(b,a*n)), vs(Q(b*n,a))],
+    top ? `${rs(a,b)} ÷ ${n} = ${rs(a,b)} × {1|${n}} = ${vs(Q(a,b*n))}<span class="note">La barre principale est sous ${rs(a,b)} : on divise ${rs(a,b)} par ${n}.</span>`
+        : `${a} ÷ {${b}|${n}} = ${a} × {${n}|${b}} = ${vs(Q(a*n,b))}<span class="note">La barre principale est sous ${a} : on divise ${a} par {${b}|${n}}.</span>`);
+}
+function n3_composite(){
+  let a,b,c,d,e,f;
+  do { [a,b]=coprimeFrac(1,6,2,9); [c,d]=coprimeFrac(1,6,2,9); [e,f]=coprimeFrac(1,6,2,9); }
+  while ((a===c&&b===d) || c===1 || Math.abs(Q(a*d*e,b*c*f).n)>40 || Q(a*d*e,b*c*f).d>60);
+  const f1=signedPair(a,b), f3=[e,f];
+  const step1 = Q(f1[0]*d, f1[1]*c), ans = mulQ(step1, Q(e,f));
+  return {kind:'Enchaîner', prompt:'Calcule D et donne le résultat simplifié :', expr:`D = ${rs(...f1)} ÷ ${rs(c,d)} × ${rs(...f3)}`,
+    type:'frac', ans,
+    steps:`D = ${rs(...f1)} × ${rs(d,c)} × ${rs(...f3)} = ${mulTail([f1,[d,c],f3])}<span class="note">On remplace la division par la multiplication par l'inverse de ${rs(c,d)}, puis on fait un seul produit.</span>` + signNote(countNeg(f1))};
+}
+function n3_sumthen(){
+  let a,b,c,d,e,f,op;
+  do { b=pick([2,3,4,5,6]); d=pick([2,3,4,6,8,9]); a=R(1,5); c=R(1,5); [e,f]=coprimeFrac(1,7,2,9); op=pick([1,-1]); }
+  while (b===d || gcd(a,b)!==1 || gcd(c,d)!==1 || a*d+op*c*b===0 || lcm(b,d)>24);
+  const L = lcm(b,d), S = Q(a*(L/b) + op*c*(L/d), L), ans = Q(S.n*f, S.d*e);
+  if (Math.abs(ans.n)>99 || ans.d>99) return n3_sumthen();
+  const o = op>0 ? '+' : M;
+  return {kind:'Fraction étagée', prompt:'Calcule E (commence par le numérateur) :', expr:`E = {!{${a}|${b}} ${o} {${c}|${d}}|${rs(e,f)}}`,
+    type:'frac', ans,
+    steps:`{${a}|${b}} ${o} {${c}|${d}} = {${a*(L/b)}|${L}} ${o} {${c*(L/d)}|${L}} = ${vs(S)}<span class="note">Pour additionner ou soustraire, il faut le même dénominateur.</span>E = ${vs(S)} ÷ ${rs(e,f)} = ${vs(S)} × ${rs(f,e)} = ${vs(ans)}`};
+}
+function n3_problem(){
+  const t = R(0,2);
+  if (t===0){ // combien de verres
+    const [gc,k] = pick([[1,4],[1,5],[1,8],[1,10],[3,10],[1,3],[3,8],[1,6]]); const n=R(3,12);
+    const tot = Q(n*gc, k);
+    if (tot.d===1) return n3_problem();
+    return {kind:'Problème', prompt:`Une bouteille contient ${vs(tot)} L de jus. On remplit des verres de ${rs(gc,k)} L. Combien de verres peut-on remplir ?`, expr:'',
+      type:'frac', ans:Q(n,1), steps:`${vs(tot)} ÷ ${rs(gc,k)} = ${vs(tot)} × ${rs(k,gc)} = ${n}<span class="note">Chercher « combien de fois ${rs(gc,k)} L dans ${vs(tot)} L », c'est diviser.</span>`};
+  }
+  if (t===1){ // fraction d'une fraction
+    let a,b,c,d; do { [a,b]=coprimeFrac(1,4,2,6); [c,d]=coprimeFrac(1,4,2,6); } while (a>=b || c>=d);
+    const ans=Q(a*c,b*d);
+    return {kind:'Problème', prompt:`Dans une classe, ${rs(a,b)} des élèves font du sport en club. Parmi eux, ${rs(c,d)} font du foot. Quelle fraction de la classe fait du foot en club ?`, expr:'',
+      type:'frac', ans, steps:`Prendre ${rs(c,d)} de ${rs(a,b)}, c'est multiplier : ${mulSteps([[c,d],[a,b]])}`};
+  }
+  let a,b,n; do { [a,b]=coprimeFrac(1,9,2,5); n=R(2,6); } while (a<=b);
+  const ans=Q(a,b*n);
+  return {kind:'Problème', prompt:`Un ruban de ${rs(a,b)} m est coupé en ${n} morceaux de même longueur. Quelle est la longueur d'un morceau (en m) ?`, expr:'',
+    type:'frac', ans, invOf:Q(a*n,b), steps:`${rs(a,b)} ÷ ${n} = ${rs(a,b)} × {1|${n}} = ${mulTail([[a,b],[1,n]])}`};
+}
+function n3_error(){
+  const [a,b]=coprimeFrac(1,9,2,9); let c,d; do { [c,d]=coprimeFrac(1,9,2,9); } while (c===a&&d===b);
+  const n=R(2,9);
+  const NONE='Il n\'y a pas d\'erreur';
+  const items = [
+    () => qcm('Trouve l\'erreur', `Sam écrit : ${rs(a,b)} ÷ ${rs(c,d)} = ${rs(b,a)} × ${rs(c,d)}. Quelle est son erreur ?`, '',
+      'Il a inversé la première fraction au lieu de la seconde', ['Il fallait inverser les deux fractions', 'Il fallait d\'abord mettre au même dénominateur', NONE],
+      `On garde ${rs(a,b)} et on inverse ${rs(c,d)} : ${rs(a,b)} ÷ ${rs(c,d)} = ${rs(a,b)} × ${rs(d,c)}.`, true),
+    () => qcm('Trouve l\'erreur', `Inès écrit : l'inverse de ${M}${rs(a,b)} est ${rs(b,a)}. Quelle est son erreur ?`, '',
+      `L'inverse garde le même signe : c'est ${M}${rs(b,a)}`, [`L'inverse est ${rs(a,b)}`, 'Un nombre négatif n\'a pas d\'inverse', NONE],
+      `${M}${rs(a,b)} × ${rs(b,a)} = ${M}1, et non 1.`, true),
+    () => qcm('Trouve l\'erreur', `Tom écrit : ${rs(a,b)} × ${rs(c,d)} = {${a} × ${d}|${b} × ${c}}. Quelle est son erreur ?`, '',
+      'Il a multiplié « en croix » au lieu de numérateur × numérateur et dénominateur × dénominateur', ['Il fallait inverser la seconde fraction', 'Il fallait additionner les dénominateurs', NONE],
+      `${rs(a,b)} × ${rs(c,d)} = {${a} × ${c}|${b} × ${d}}.`, true),
+    () => qcm('Trouve l\'erreur', `Noé écrit : {!${rs(a,b)}|${n}} = {${a} × ${n}|${b}}. Quelle est son erreur ?`, '',
+      `La barre principale indique qu'on divise par ${n} : il fallait multiplier par {1|${n}}`, [`Il fallait diviser ${b} par ${n}`, `Il fallait ajouter ${n} au numérateur`, NONE],
+      `{!${rs(a,b)}|${n}} = ${rs(a,b)} × {1|${n}} = {${a}|${b} × ${n}}.`, true),
+    () => qcm('Trouve l\'erreur', `Léa écrit : ${rs(a,b)} ÷ ${rs(c,d)} = ${rs(a,b)} × ${rs(d,c)}. Quelle est son erreur ?`, '',
+      NONE, ['Il fallait inverser la première fraction', 'Il fallait inverser les deux fractions', 'Il fallait garder le signe ÷'],
+      `C'est juste : diviser par ${rs(c,d)}, c'est multiplier par ${rs(d,c)}.`, true)
+  ];
+  return pick(items)();
+}
+const DEC = [['0,5','{1|2}',Q(2,1)],['0,25','{1|4}',Q(4,1)],['0,2','{1|5}',Q(5,1)],['0,1','{1|10}',Q(10,1)],[`${M}0,5`,`${M}{1|2}`,Q(-2,1)],
+             ['1,5','{3|2}',Q(2,3)],['2,5','{5|2}',Q(2,5)],['0,75','{3|4}',Q(4,3)],[`${M}0,25`,`${M}{1|4}`,Q(-4,1)],['1,25','{5|4}',Q(4,5)]];
+function n3_invdec(){
+  const [x,fr,ans] = pick(DEC);
+  return {kind:'Inverse', prompt:`Écris l'inverse de ${x} sous forme d'un entier ou d'une fraction :`, expr:'', type:'frac', ans,
+    steps:`${x} = ${fr}, donc son inverse est ${vs(ans)}.<span class="note">On écrit d'abord le décimal en fraction, puis on retourne la fraction.</span>`};
+}
+function buildL3(){
+  return shuffle([n3_triple(), n3_triple(), n3_etage(), n3_etage(), n3_barqcm(), n3_composite(), n3_sumthen(), n3_problem(), n3_problem(), n3_error(), n3_invdec(), pick([n3_composite, n3_etage])()]);
+}
+
+/* ====================================================================
+   Moteur de quiz
+   ==================================================================== */
+const LEVELS = {
+  1:{title:'🟢 Niveau 1 — Échauffement', build:buildL1, intro:'Fractions positives : multiplier, trouver l\'inverse et diviser.'},
+  2:{title:'🟠 Niveau 2 — Entraînement', build:buildL2, intro:'Des nombres négatifs (règle des signes) et des simplifications à faire avant de calculer.'},
+  3:{title:'🔴 Niveau 3 — Expert', build:buildL3, intro:'Produits de trois fractions, fractions étagées, problèmes et erreurs à repérer.'}
+};
+
+function parseInt2(s){ s = String(s).trim().replace(/[−–]/g,'-').replace(/\s/g,''); return /^-?\d+$/.test(s) ? parseInt(s,10) : null; }
+
+function runner(lv){
+  const box = document.getElementById('box'+lv);
+  let qs, i, score, wrong, answered;
+
+  function intro(){
+    const best = getBest('niveau'+lv);
+    box.innerHTML = `<h2>${LEVELS[lv].title}</h2><p>${LEVELS[lv].intro}</p>
+      <p class="hint">12 questions. Pour les réponses à écrire : tape le numérateur et le dénominateur, touche <b>±</b> pour un résultat négatif, laisse le dénominateur vide si le résultat est un entier. Donne toujours le résultat <b>simplifié</b>.</p>
+      ${best ? `<p>Ton meilleur score : <b>${best} / 12</b></p>` : ''}
+      <div class="row"><button class="btn" data-a="start">C'est parti !</button><button class="btn alt" data-a="lecon">Revoir la leçon</button></div>`;
+  }
+  function start(){ qs = LEVELS[lv].build(); i = 0; score = 0; wrong = []; LU.reset(); show(); }
+
+  function show(){
+    const q = qs[i]; answered = false;
+    let area;
+    if (q.type === 'qcm'){
+      area = `<div class="choices${q.long?' long':''}">${q.choices.map((c,k)=>`<button class="choice" data-k="${k}">${H(c)}</button>`).join('')}</div>`;
+    } else {
+      area = `<div class="ans">
+        <button class="sign" data-a="sign" aria-label="Changer le signe">+</button>
+        <span class="fin"><input class="nIn" inputmode="numeric" autocomplete="off" aria-label="Numérateur"><i></i><input class="dIn" inputmode="numeric" autocomplete="off" aria-label="Dénominateur" placeholder="1"></span>
+        <button class="btn" data-a="check">Valider</button></div>`;
+    }
+    box.innerHTML = `<div class="q-top"><span>Question ${i+1} / ${qs.length}</span><span>Score : ${score}</span></div>
+      <div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
+      <span class="kind">${q.kind}</span>
+      <div class="prompt">${H(q.prompt)}</div>
+      ${q.expr ? `<div class="expr">${H(q.expr)}</div>` : ''}
+      ${area}
+      <div class="fb"></div>
+      <div class="row hide" id="nx${lv}"><button class="btn" data-a="next">${i+1<qs.length ? 'Question suivante →' : 'Voir mon score'}</button></div>`;
+    const n = box.querySelector('.nIn');
+    if (n){ setTimeout(()=>{ if (document.activeElement?.tagName !== 'INPUT') n.focus({preventScroll:true}); }, 50);
+      box.querySelectorAll('.fin input').forEach(inp => inp.addEventListener('keydown', e => { if (e.key==='Enter'){ e.preventDefault(); if (inp.classList.contains('nIn') && !box.querySelector('.dIn').value) box.querySelector('.dIn').focus(); else check(); } }));
+    }
+  }
+
+  function feedback(cls, html){
+    const fb = box.querySelector('.fb'); fb.className = 'fb ' + cls;
+    fb.innerHTML = html + `<div class="steps">${H(qs[i].steps)}</div>`;
+    box.querySelector('#nx'+lv).classList.remove('hide');
+    box.querySelector('#nx'+lv+' .btn').focus({preventScroll:true});
+    fb.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+
+  function answerQcm(k){
+    if (answered) return; answered = true;
+    const q = qs[i];
+    box.querySelectorAll('.choice').forEach((b,j) => { b.disabled = true; if (j===q.good) b.classList.add('good'); else if (j===k) b.classList.add('bad'); });
+    if (k === q.good){ score++; feedback('ok', '<b>Bravo !</b>'); }
+    else { wrong.push(`${plainish(q)} → <b>${H(q.choices[q.good])}</b>`); LU.err(plain(q.prompt + ' ' + (q.expr||'')), plain(q.choices[q.good]), plain(q.choices[k])); feedback('ko', `<b>Pas tout à fait.</b> La bonne réponse : ${H(q.choices[q.good])}`); }
+  }
+  const plainish = q => q.expr ? H(q.expr) : H(q.prompt);
+
+  function check(){
+    if (answered) return;
+    const q = qs[i], fin = box.querySelector('.fin');
+    const nS = box.querySelector('.nIn').value, dS = box.querySelector('.dIn').value;
+    let n = parseInt2(nS), d = dS.trim()==='' ? 1 : parseInt2(dS);
+    const fbEl = box.querySelector('.fb');
+    if (n === null || d === null){ fbEl.className='fb warn'; fbEl.innerHTML='Écris des nombres entiers dans les cases (le dénominateur peut rester vide).'; return; }
+    if (d === 0){ fbEl.className='fb warn'; fbEl.innerHTML='Un dénominateur ne peut pas être égal à 0 !'; return; }
+    if (box.querySelector('.sign').classList.contains('neg')) n = -n;
+    answered = true;
+    box.querySelectorAll('.fin input, .sign, [data-a="check"]').forEach(x => x.disabled = true);
+    const given = {n, d}, givenTxt = d===1 ? num(n) : `${num(n)}/${num(d)}`;
+    const ans = q.ans, ansH = H(vs(ans));
+    const reduced = gcd(n,d) === 1 && d > 0;
+    if (eqQ(given, ans) && reduced){ score++; fin.classList.add('good'); feedback('ok', '<b>Bravo !</b>'); return; }
+    let msg;
+    if (eqQ(given, ans)){ fin.classList.add('warn'); msg = `<b>Bonne valeur, mais pas simplifiée.</b> Divise en haut et en bas par ${gcd(n,d)} : ${ansH}`; }
+    else {
+      fin.classList.add('bad');
+      if (eqQ(given, {n:-ans.n, d:ans.d})) msg = `<b>Attention au signe !</b> La bonne réponse : ${ansH}`;
+      else if (q.invOf && eqQ(given, q.invOf)) msg = `<b>Tu as trouvé l'inverse du résultat :</b> as-tu inversé la mauvaise fraction ? La bonne réponse : ${ansH}`;
+      else msg = `<b>Pas tout à fait.</b> La bonne réponse : ${ansH}`;
+    }
+    wrong.push(`${plainish(q)} → <b>${ansH}</b> <span class="hint">(tu as écrit ${givenTxt})</span>`);
+    LU.err(plain(q.prompt + ' ' + (q.expr||'')), plain(vs(ans)), givenTxt);
+    feedback(eqQ(given, ans) ? 'warn' : 'ko', msg);
+  }
+
+  function next(){ i++; if (i < qs.length) show(); else end(); }
+
+  function end(){
+    const total = qs.length, best = Math.max(getBest('niveau'+lv), score);
+    setBest('niveau'+lv, best); LU.save('niveau'+lv, score, total);
+    const pct = score/total;
+    const msg = pct===1 ? 'Parfait ! 🏆' : pct>=.75 ? 'Très bien ! 🎉' : pct>=.5 ? 'Pas mal, continue ! 💪' : 'Relis la leçon et retente ta chance 📘';
+    const nextLv = lv<3 && pct>=.75 ? `<button class="btn" data-a="up">Niveau ${lv+1} →</button>` : '';
+    box.innerHTML = `<h2>${LEVELS[lv].title}</h2>
+      <div class="score">${score} / ${total}</div><p><b>${msg}</b><br>Meilleur score : ${best} / ${total}</p>
+      ${wrong.length ? `<h3>À revoir</h3><ul class="review">${wrong.map(w=>`<li>${w}</li>`).join('')}</ul>` : ''}
+      <div class="row">${nextLv}<button class="btn${nextLv?' alt':''}" data-a="start">Rejouer (nouvelles questions)</button><button class="btn alt" data-a="lecon">Revoir la leçon</button></div>`;
+    renderBest();
+    box.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  box.addEventListener('click', e => {
+    const c = e.target.closest('.choice'); if (c){ answerQcm(+c.dataset.k); return; }
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    const a = b.dataset.a;
+    if (a==='start') start();
+    else if (a==='next') next();
+    else if (a==='check') check();
+    else if (a==='lecon') openTab('lecon');
+    else if (a==='up') openTab('n'+(lv+1));
+    else if (a==='sign'){ const neg = b.classList.toggle('neg'); b.textContent = neg ? M : '+'; }
+  });
+  intro();
+  return {intro, isRunning: () => !!qs && i < qs.length};
+}
+
+/* ====================================================================
+   Onglets, leçon, meilleurs scores
+   ==================================================================== */
+document.querySelectorAll('.m').forEach(e => e.innerHTML = H(e.innerHTML));
+function renderBest(){
+  document.querySelectorAll('[data-best]').forEach(p => {
+    const b = getBest('niveau'+p.dataset.best);
+    const st = b>=12 ? 3 : b>=9 ? 2 : b>=6 ? 1 : 0;
+    p.innerHTML = b ? `Meilleur score : <b>${b} / 12</b> <span class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span>` : 'Pas encore joué';
+  });
+}
+function openTab(id){
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab===id));
+  document.querySelectorAll('main > section').forEach(s => s.classList.toggle('hide', s.id!==id));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => openTab(b.dataset.tab));
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => openTab(b.dataset.go));
+const RUN = {1:runner(1), 2:runner(2), 3:runner(3)};
+renderBest();
+</script>
+</body>
+</html>

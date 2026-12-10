@@ -255,6 +255,9 @@ const CATALOGUE = [
   {file:'imparfait_passe_simple.html', id:'imp-ps-4e', title:'Imparfait et passé simple',
    desc:"Conjuguer, choisir le bon temps, transformer un récit (subjonctif signalé), corriger des textes et écrire la suite d'une histoire.",
    themes:['conjugaison','imparfait','passé simple','subjonctif','écriture','4e']},
+  {file:'fractions_4e.html', id:'fractions-4e', title:'Fractions : multiplier et diviser',
+   desc:"Multiplier des fractions, règle des signes, simplifier avant de calculer, l'inverse d'un nombre, diviser par une fraction et fractions étagées : leçon et trois niveaux (échauffement, entraînement, expert) avec correction détaillée.",
+   themes:['maths','fractions','multiplication','division','inverse','4e'], isNew:true},
   {file:'present_cm2.html', id:'present-cm2', title:'Le présent des verbes',
    desc:"Être, avoir, verbes en -er, verbes courants (s, s, t), -dre (ds, ds, d), pouvoir/vouloir (x, x, t), finir (2 s) : carte mentale, terminaisons, conjugaison, choix et textes à corriger.",
    themes:['conjugaison','présent','CM2'], isNew:true},
@@ -281,7 +284,7 @@ const LS = {
 const SUBJ = { fr:{n:'Français', i:'✒️'}, ma:{n:'Maths', i:'📐'}, hi:{n:'Histoire', i:'🏛️'}, en:{n:'Anglais', i:'🇬🇧'} };
 const subjectOf = q => q.themes.includes('anglais') ? 'en' : q.themes.includes('maths') ? 'ma' : q.themes.includes('histoire') ? 'hi' : 'fr';
 const levelsOf = q => ['CM2','4e'].filter(l => q.themes.includes(l));
-const ICONS = [['irréguliers','🔤'],['heures','🕒'],['waste','♻️'],['présent','⏳'],['tables','✖️'],['romain','🏛️'],['frise','⏳'],['passé simple','⏱️'],['imparfait','⏱️'],['conjugaison','🔁'],['accords','🔗'],['son é','🔊'],['dictée','📝'],['homophones','👯'],['écriture','✍️']];
+const ICONS = [['fractions','➗'],['irréguliers','🔤'],['heures','🕒'],['waste','♻️'],['présent','⏳'],['tables','✖️'],['romain','🏛️'],['frise','⏳'],['passé simple','⏱️'],['imparfait','⏱️'],['conjugaison','🔁'],['accords','🔗'],['son é','🔊'],['dictée','📝'],['homophones','👯'],['écriture','✍️']];
 const iconOf = q => (ICONS.find(([k]) => q.themes.some(t => t.includes(k))) || [0, SUBJ[subjectOf(q)].i])[1];
 
 /* ===== XP : calculés à partir des meilleurs scores enregistrés par chaque quiz ===== */
